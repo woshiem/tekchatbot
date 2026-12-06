@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Yapay Zeka Rehberleri | Chatbot</title>
+  <meta name="description" content="Yapay zeka kullanımı üzerine sade rehberler: token nedir ve nasıl tasarruf edilir, hangi yapay zekayı ne zaman kullanmalı, görsel üretme, prompt yazma ve daha fazlası.">
+  <link rel="canonical" href="https://tekchatbot.vercel.app/blog">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chatbot">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://tekchatbot.vercel.app/blog">
+  <meta property="og:title" content="Blog — Yapay Zeka Rehberleri | Chatbot">
+  <meta property="og:description" content="Yapay zeka kullanımı üzerine sade rehberler: token nedir ve nasıl tasarruf edilir, hangi yapay zekayı ne zaman kullanmalı, görsel üretme, prompt yazma ve daha fazlası.">
+  <meta property="og:image" content="https://tekchatbot.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog — Yapay Zeka Rehberleri | Chatbot">
+  <meta name="twitter:description" content="Yapay zeka kullanımı üzerine sade rehberler: token nedir ve nasıl tasarruf edilir, hangi yapay zekayı ne zaman kullanmalı, görsel üretme, prompt yazma ve daha fazlası.">
+  <meta name="twitter:image" content="https://tekchatbot.vercel.app/og.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Chatbot Blog",
+    "url": "https://tekchatbot.vercel.app/blog",
+    "description": "Yapay zeka kullanımı, token ekonomisi, model seçimi ve görsel üretme üzerine rehberler.",
+    "inLanguage": "tr-TR",
+    "blogPost": [
+      { "@type": "BlogPosting", "headline": "Claude Haiku 5.5 Nedir? En Hızlı Claude, 10 Kat Ucuz Token", "url": "https://tekchatbot.vercel.app/blog/claude-haiku-5-5-nedir", "datePublished": "2026-10-08" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka ile E-ticaret Ürün Açıklaması Yazma Rehberi", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-ile-urun-aciklamasi-yazma", "datePublished": "2026-10-08" },
+      { "@type": "BlogPosting", "headline": "Claude Sonnet 5.5 Nedir? Opus Seviyesine Yakın Performans, Sonnet Fiyatı", "url": "https://tekchatbot.vercel.app/blog/claude-sonnet-5-5-nedir", "datePublished": "2026-09-29" },
+      { "@type": "BlogPosting", "headline": "GPT-6 Sol ve Luna Nedir? Yarı Fiyatına Aynı Kalite Mümkün mü?", "url": "https://tekchatbot.vercel.app/blog/gpt-6-sol-ve-luna-nedir", "datePublished": "2026-09-27" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka ile Dilekçe, E-posta ve Resmi Yazı Yazma Rehberi", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-ile-dilekce-ve-e-posta-yazma", "datePublished": "2026-09-27" },
+      { "@type": "BlogPosting", "headline": "Claude Opus 5.5 Nedir? Daha Güçlü Olduğu Halde Neden Daha Ucuz?", "url": "https://tekchatbot.vercel.app/blog/claude-opus-5-5-nedir", "datePublished": "2026-09-23" },
+      { "@type": "BlogPosting", "headline": "Kod Projenizi Yapay Zekaya İnceletmek: ZIP ile Yükleme Rehberi", "url": "https://tekchatbot.vercel.app/blog/kod-projesini-yapay-zekaya-yukleme", "datePublished": "2026-09-19" },
+      { "@type": "BlogPosting", "headline": "Ekran Görüntüsüyle Yapay Zeka: Hata Ekranı, Grafik ve Belge Fotoğrafı Yorumlatma", "url": "https://tekchatbot.vercel.app/blog/ekran-goruntusu-ile-yapay-zeka", "datePublished": "2026-09-19" },
+      { "@type": "BlogPosting", "headline": "GPT-6 Astra Nedir? Kimler İçin Mantıklı, Kimler İçin Gereksiz?", "url": "https://tekchatbot.vercel.app/blog/gpt-6-astra-nedir", "datePublished": "2026-09-14" },
+      { "@type": "BlogPosting", "headline": "Neden Bazı Yapay Zeka Modelleri Daha Çok Token Harcar?", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-modelleri-neden-farkli-token-harcar", "datePublished": "2026-09-14" },
+      { "@type": "BlogPosting", "headline": "Yapay Zekaya Dosya Yükleme: PDF, Görsel ve Kod Dosyalarıyla Çalışma", "url": "https://tekchatbot.vercel.app/blog/yapay-zekaya-dosya-yukleme", "datePublished": "2026-09-10" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka ile İngilizce Öğrenme ve Pratik Yapma Rehberi", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-ile-ingilizce-ogrenme", "datePublished": "2026-09-10" },
+      { "@type": "BlogPosting", "headline": "Yapay Zekada \"Düşünme\" Modu Nedir? Tokeninizi Nasıl Etkiler?", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-dusunme-modu-nedir", "datePublished": "2026-09-03" },
+      { "@type": "BlogPosting", "headline": "Küçük İşletmeler İçin Yapay Zeka: Nereden Başlamalı?", "url": "https://tekchatbot.vercel.app/blog/kucuk-isletmeler-icin-yapay-zeka", "datePublished": "2026-09-03" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka Verilerimi Saklıyor mu? Gizlilik ve Güvenlik Rehberi", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-verilerimi-sakliyor-mu", "datePublished": "2026-08-28" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka Neden Uyduruyor? Halüsinasyon ve Korunma Yolları", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-neden-uyduruyor", "datePublished": "2026-08-28" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka ile Excel ve Tablo İşleri: Formül, Analiz, Temizlik", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-ile-excel-ve-tablo", "datePublished": "2026-08-05" },
+      { "@type": "BlogPosting", "headline": "Öğrenciler İçin Yapay Zeka: Doğru ve Dürüst Kullanım Rehberi", "url": "https://tekchatbot.vercel.app/blog/ogrenciler-icin-yapay-zeka", "datePublished": "2026-08-05" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka ile Çeviri: Google Translate'ten Farkı Ne?", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-ile-ceviri", "datePublished": "2026-08-05" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka ile CV Hazırlama: İşe Yarayan Yöntem", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-ile-cv-hazirlama", "datePublished": "2026-08-05" },
+      { "@type": "BlogPosting", "headline": "Türkiye'den Yabancı Kartsız ChatGPT Plus / Claude Pro Nasıl Alınır?", "url": "https://tekchatbot.vercel.app/blog/turkiyeden-chatgpt-plus-claude-pro-nasil-alinir", "datePublished": "2026-08-05" },
+      { "@type": "BlogPosting", "headline": "Claude, ChatGPT ve Gemini Karşılaştırması: Hangisi Ne İçin En İyi?", "url": "https://tekchatbot.vercel.app/blog/claude-chatgpt-gemini-karsilastirma", "datePublished": "2026-08-05" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka İçin Aylık Abonelik mi, Token Bakiyesi mi? Hangisi Daha Ucuz?", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-abonelik-mi-token-mi", "datePublished": "2026-07-17" },
+      { "@type": "BlogPosting", "headline": "Hangi Yapay Zekayı Ne Zaman Kullanmalı? Sade Bir Seçim Rehberi", "url": "https://tekchatbot.vercel.app/blog/hangi-yapay-zekayi-secmeliyim", "datePublished": "2026-07-17" },
+      { "@type": "BlogPosting", "headline": "Token Nedir, Neye Göre Harcanır ve Nasıl Tasarruf Edilir?", "url": "https://tekchatbot.vercel.app/blog/token-nedir-nasil-tasarruf-edilir", "datePublished": "2026-07-17" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka ile Görsel Oluşturma: Sıfırdan Başlangıç Rehberi", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-ile-gorsel-olusturma", "datePublished": "2026-07-17" },
+      { "@type": "BlogPosting", "headline": "Yapay Zekadan İyi Cevap Alma: Prompt Yazma Rehberi", "url": "https://tekchatbot.vercel.app/blog/iyi-prompt-yazma-rehberi", "datePublished": "2026-07-17" },
+      { "@type": "BlogPosting", "headline": "Yapay Zeka ile Kod Yazma: Verimli Kullanmanın Yolları", "url": "https://tekchatbot.vercel.app/blog/yapay-zeka-ile-kod-yazma", "datePublished": "2026-07-17" }
+    ]
+  }
+  </script>
+</head>
+<body class="blog-page">
+
+  <header class="blog-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <nav class="blog-nav">
+      <button class="lp-icon-btn" data-theme-toggle onclick="toggleTheme()" title="Tema">☀️</button>
+      <a href="/blog" class="lp-btn-ghost">Blog</a>
+      <a href="/chat" class="lp-btn">Sistemi İncele</a>
+    </nav>
+  </header>
+
+  <main class="blog-container">
+    <div class="blog-hero">
+      <h1>Chatbot <span>Blog</span></h1>
+      <p>Yapay zekayı daha iyi ve daha ucuza kullanman için sade rehberler.
+         Reklam değil, gerçekten işine yarayacak bilgi.</p>
+    </div>
+
+    <div class="blog-list">
+      <a href="/blog/claude-haiku-5-5-nedir" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Model</span>
+        <h2>Claude Haiku 5.5 Nedir? En Hızlı Claude, 10 Kat Ucuz Token</h2>
+        <p>Haiku 4.5'ten iki kat yetenekli, token fiyatı onda bir. Neler değişti, yeni token sayımı ne demek, hangi işler için doğru seçim?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-ile-urun-aciklamasi-yazma" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zeka ile E-ticaret Ürün Açıklaması Yazma Rehberi</h2>
+        <p>Trendyol, Hepsiburada, Dolap ya da kendi siteniz için ürün açıklamalarını yapay zekayla dakikalar içinde hazırlayın: hangi bilgiler, fotoğraftan açıklama, toplu ürünler.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/claude-sonnet-5-5-nedir" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Model</span>
+        <h2>Claude Sonnet 5.5 Nedir? Opus Seviyesine Yakın Performans, Sonnet Fiyatı</h2>
+        <p>Anthropic'in yeni Sonnet 5.5 modeli fiyatı değişmeden daha hızlı ve Opus 5.5 seviyesine yakın. %30 tasarruf iddiası ne demek, kimler için doğru seçim?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/gpt-6-sol-ve-luna-nedir" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Model</span>
+        <h2>GPT-6 Sol ve Luna Nedir? Yarı Fiyatına Aynı Kalite Mümkün mü?</h2>
+        <p>OpenAI'ın yeni Sol ve Luna modelleri GPT-5.6 sürümlerinin yarı fiyatına geldi. Gerçekten daha iyiler mi, ne değişti, hangisi hangi iş için uygun?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-ile-dilekce-ve-e-posta-yazma" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zeka ile Dilekçe, E-posta ve Resmi Yazı Yazma Rehberi</h2>
+        <p>İş başvurusu e-postası, şikayet dilekçesi, izin talebi: yapay zekayla dakikalar içinde düzgün bir taslak çıkarmanın yolları, örnek istekler ve dikkat edilecekler.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/claude-opus-5-5-nedir" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Model</span>
+        <h2>Claude Opus 5.5 Nedir? Daha Güçlü Olduğu Halde Neden Daha Ucuz?</h2>
+        <p>Anthropic'in yeni modeli Opus 5'ten güçlü ama daha ucuz. %40 tasarruf iddiası tam olarak ne demek, Fable 5.1 ile farkı ne ve kimler için mantıklı?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/kod-projesini-yapay-zekaya-yukleme" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Kod</span>
+        <h2>Kod Projenizi Yapay Zekaya İnceletmek: ZIP ile Yükleme Rehberi</h2>
+        <p>Bütün bir projeyi ZIP olarak yükleyip incelettirmek: hangi dosyalar okunur, hangileri atlanır, hata alırsanız ne yaparsınız ve maliyeti nasıl düşük tutarsınız.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/ekran-goruntusu-ile-yapay-zeka" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Ekran Görüntüsüyle Yapay Zeka: Hata Ekranı, Grafik ve Belge Fotoğrafı Yorumlatma</h2>
+        <p>Ctrl+V ile yapıştırma, telefon kamerası ve ataç: yazmak yerine göstererek hata ekranı, grafik ve belge fotoğraflarını yorumlatmanın pratik yolları.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/gpt-6-astra-nedir" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Model</span>
+        <h2>GPT-6 Astra Nedir? Kimler İçin Mantıklı, Kimler İçin Gereksiz?</h2>
+        <p>OpenAI'ın en güçlü modeli neler yapabiliyor, ne kadar pahalı ve günlük işlerde gerçekten gerekli mi? Teknik özellikler ve kullanım önerileri.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-modelleri-neden-farkli-token-harcar" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Neden Bazı Yapay Zeka Modelleri Daha Çok Token Harcar?</h2>
+        <p>Model fiyatları, pahalı çıktı, görünmeyen düşünme metni, tokenizer farkı ve sohbet geçmişi: aynı soruya harcanan tokenin neden katlarca değiştiğini anlatıyoruz.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zekaya-dosya-yukleme" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zekaya Dosya Yükleme: PDF, Görsel ve Kod Dosyalarıyla Çalışma</h2>
+        <p>Hangi formatlar okunur, Word/Excel neden sorun çıkarır, taranmış PDF neden boş görünür? Bir de en az bilinen token tuzağı: dosya her mesajda yeniden okunuyor.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-ile-ingilizce-ogrenme" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Eğitim</span>
+        <h2>Yapay Zeka ile İngilizce Öğrenme ve Pratik Yapma Rehberi</h2>
+        <p>Seviye tespiti, rol yaparak konuşma pratiği, hata desenlerinizi çıkarma ve sınav hazırlığı — doğrudan kopyalayabileceğiniz hazır kalıplarla.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-dusunme-modu-nedir" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zekada "Düşünme" Modu Nedir? Tokeninizi Nasıl Etkiler?</h2>
+        <p>Kısa cevaba neden bu kadar çok token gidiyor? Modelin görmediğiniz düşünme metni, ne zaman işe yaradığı ve tokeninizi nasıl koruyacağınız.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/kucuk-isletmeler-icin-yapay-zeka" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · İş</span>
+        <h2>Küçük İşletmeler İçin Yapay Zeka: Nereden Başlamalı?</h2>
+        <p>Esnaf ve KOBİ ölçeğinde gerçekten zaman kazandıran işler, kullanılmaması gereken yerler ve bir haftalık başlangıç planı.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-verilerimi-sakliyor-mu" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Güvenlik</span>
+        <h2>Yapay Zeka Verilerimi Saklıyor mu? Gizlilik ve Güvenlik Rehberi</h2>
+        <p>Yazdıkların nereye gidiyor, model eğitiminde kullanılıyor mu? Uygulama ile API arasındaki kritik fark ve asla paylaşmaman gerekenler.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-neden-uyduruyor" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zeka Neden Uyduruyor? Halüsinasyon ve Korunma Yolları</h2>
+        <p>Olmayan kaynak, uydurma kanun maddesi, hayalî istatistik... Neden oluyor, nerede sık görülür ve yanlış bilgiden nasıl korunursun?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-ile-excel-ve-tablo" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zeka ile Excel ve Tablo İşleri: Formül, Analiz, Temizlik</h2>
+        <p>Formül yazdırmak, karışık tabloyu temizletmek, veriyi analiz ettirmek. Dosyayı nasıl vermeli, sonucu nasıl kontrol etmeli?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/ogrenciler-icin-yapay-zeka" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Öğrenciler İçin Yapay Zeka: Doğru ve Dürüst Kullanım Rehberi</h2>
+        <p>Yapay zeka ya özel ders hocan olur ya ödev makinesi — farkı nasıl soru sorduğunda. Öğrenmeyi hızlandıran yöntemler ve bütçe taktikleri.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-ile-ceviri" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zeka ile Çeviri: Google Translate'ten Farkı Ne?</h2>
+        <p>Bağlam vermek, üslup belirlemek, terim tutarlılığı sağlamak ve uzun belgeleri ucuza çevirmek için pratik yöntemler.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-ile-cv-hazirlama" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zeka ile CV Hazırlama: İşe Yarayan Yöntem</h2>
+        <p>"Bana bir CV yaz" demek en kötü sonucu almanın yolu. Deneyimini nasıl anlatmalı, ilana göre nasıl uyarlamalı?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/turkiyeden-chatgpt-plus-claude-pro-nasil-alinir" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Türkiye'den Yabancı Kartsız ChatGPT Plus / Claude Pro Nasıl Alınır?</h2>
+        <p>Yurt dışı kart, kur farkı, otomatik yenileme sürprizi... Bu abonelikler neden bu kadar zor, gerçekten işe yarayan çözümler neler?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/claude-chatgpt-gemini-karsilastirma" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Karşılaştırma</span>
+        <h2>Claude, ChatGPT ve Gemini Karşılaştırması: Hangisi Ne İçin En İyi?</h2>
+        <p>Üçü de "yapay zeka" ama aynı iş için eşit değiller. Kod, yazışma, görsel ve araştırma için hangisi öne çıkıyor?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-abonelik-mi-token-mi" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Karşılaştırma</span>
+        <h2>Yapay Zeka İçin Aylık Abonelik mi, Token Bakiyesi mi? Hangisi Daha Ucuz?</h2>
+        <p>Aylık sabit abonelik mi, kullandıkça ödeme mi? İkisinin de kazandığı durumlar var. Hangi kullanıcı tipinin hangisinde karlı çıktığını rakamlarla anlattık.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/hangi-yapay-zekayi-secmeliyim" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Hangi Yapay Zekayı Ne Zaman Kullanmalı? Sade Bir Seçim Rehberi</h2>
+        <p>Her işe en güçlü modeli koşmak parayı boşa harcamaktır. İşin zorluğuna göre nasıl seçim yapılır, kararsız kaldığında ne yapmalısın?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/token-nedir-nasil-tasarruf-edilir" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Token Nedir, Neye Göre Harcanır ve Nasıl Tasarruf Edilir?</h2>
+        <p>Bakiyen neden beklediğinden hızlı eriyor? Token tam olarak nedir, hangi davranışlar boşa harcamaya yol açar ve gerçekten işe yarayan tasarruf yöntemleri neler?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-ile-gorsel-olusturma" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zeka ile Görsel Oluşturma: Sıfırdan Başlangıç Rehberi</h2>
+        <p>İyi bir görsel tarifi nasıl yazılır, neden ilk denemede istediğini alamıyorsun ve ürettiğin görseli sıfırdan başlamadan nasıl düzenlersin?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/iyi-prompt-yazma-rehberi" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zekadan İyi Cevap Alma: Prompt Yazma Rehberi</h2>
+        <p>Aynı yapay zeka birine harika birine vasat cevap veriyorsa fark modelde değil, soruda. Daha iyi cevap almanın somut yöntemleri.</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+
+      <a href="/blog/yapay-zeka-ile-kod-yazma" class="blog-card">
+        <span class="blog-card-meta">Yapay Zeka · Rehber</span>
+        <h2>Yapay Zeka ile Kod Yazma: Verimli Kullanmanın Yolları</h2>
+        <p>Kod yazarken yapay zekadan gerçekten verim almanın yolları: hata ayıklamada nasıl kullanılır, hangi durumlarda güvenmemelisin?</p>
+        <span class="blog-read-more">Devamını oku →</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-in">
+
+      <nav class="lp-fcol">
+        <span class="lp-fcol-title">Keşfet</span>
+        <a href="/chat">Sohbete Başla</a>
+        <a href="/blog">Blog</a>
+        <a href="/sss">SSS</a>
+      </nav>
+
+      <div class="lp-fcenter">
+        <a href="/chat" class="wm-logo">
+          <img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon">
+          <span class="wm-logo-text">
+            <span class="wm-logo-name">CHAT<b>BOT</b></span>
+          </span>
+        </a>
+        <p class="lp-fslogan">Tek bakiye, tüm yapay zekalar.</p>
+      </div>
+
+      <nav class="lp-fcol right">
+        <span class="lp-fcol-title">Hesap</span>
+        <a href="/login">Giriş Yap</a>
+        <a href="/login?tab=register">Hesap Aç</a>
+        <a href="/kvkk">Gizlilik / KVKK</a>
+      </nav>
+
+    </div>
+
+    <div class="lp-fbottom">
+      <span class="lp-copy">© 2026 Chatbot</span>
+      <span class="lp-fbadge"><span class="lp-fdot"></span>Sistem çalışıyor</span>
+    </div>
+  </footer>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

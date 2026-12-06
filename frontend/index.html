@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot — Claude, GPT ve Gemini tek panelde, tek bakiyeyle</title>
+  <meta name="description" content="Claude, GPT ve Gemini'nin güncel modelleri tek Türkçe panelde. Tek token bakiyesiyle hepsini kullan, görsel üret, cevapları PDF/Word olarak indir. Üyelik açmadan incele.">
+  <link rel="canonical" href="https://tekchatbot.vercel.app/">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chatbot">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://tekchatbot.vercel.app/">
+  <meta property="og:title" content="Chatbot — Claude, GPT ve Gemini tek panelde">
+  <meta property="og:description" content="En güçlü yapay zekalar tek Türkçe panelde, tek token bakiyesiyle. Görsel üretme dahil. Üyelik açmadan incele.">
+  <meta property="og:image" content="https://tekchatbot.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chatbot — Claude, GPT ve Gemini tek panelde">
+  <meta name="twitter:description" content="En güçlü yapay zekalar tek Türkçe panelde, tek token bakiyesiyle. Görsel üretme dahil.">
+  <meta name="twitter:image" content="https://tekchatbot.vercel.app/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chatbot">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <!-- Giriş yapmış ziyaretçiye "Giriş Yap / Hesap Aç" göstermek yanlış olurdu.
+       Boyamadan önce çalışır ki doğru butonlar tek seferde görünsün (titreme yok). -->
+  <script>try{if(localStorage.getItem('token'))document.documentElement.classList.add('is-auth');}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Chatbot",
+    "url": "https://tekchatbot.vercel.app/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "tr",
+    "description": "Claude, GPT ve Gemini modellerini tek Türkçe panelde, tek token bakiyesiyle kullanmanı sağlayan yapay zeka sohbet uygulaması. Görsel üretme dahil.",
+    "offers": { "@type": "Offer", "priceCurrency": "TRY", "category": "Token paketi" }
+  }
+  </script>
+</head>
+<body class="landing-page">
+
+  <header class="lp-header">
+    <a href="/" class="wm-logo">
+      <img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon">
+      <span class="wm-logo-text">
+        <span class="wm-logo-name">CHAT<b>BOT</b></span>
+      </span>
+    </a>
+    <nav class="lp-nav">
+      <a href="/sss" class="lp-nav-link" data-i18n="lp.nav.faq">SSS</a>
+      <a href="/blog" class="lp-nav-link" data-i18n="lp.nav.blog">Blog</a>
+      <button class="lp-icon-btn" data-theme-toggle onclick="toggleTheme()" title="Tema">☀️</button>
+      <button class="lp-icon-btn" onclick="setLang(window.i18n.lang==='tr'?'en':'tr')" title="Language / Dil"><span id="lpLangLabel">EN</span></button>
+      <a href="/login" class="lp-btn-ghost lp-guest-only" data-i18n="lp.nav.login">Giriş Yap</a>
+      <a href="/login?tab=register" class="lp-btn lp-guest-only" data-i18n="lp.nav.signup">Hesap Aç</a>
+      <a href="/chat" class="lp-btn lp-auth-only" data-i18n="lp.nav.toChat">Sohbete Dön →</a>
+    </nav>
+  </header>
+
+  <main class="lp-main">
+
+    <section class="lp-hero">
+      <span class="lp-badge" data-i18n="lp.badge">TEK BAKİYE · TÜM BÜYÜK YAPAY ZEKALAR · GÖRSEL ÜRETME</span>
+      <h1 data-i18n-html="lp.hero.title">Claude, GPT ve Gemini<br><span>tek panelde, tek bakiyeyle</span></h1>
+      <p class="lp-sub" data-i18n="lp.hero.sub">Dünyanın en güçlü yapay zekalarını ayrı ayrı abonelik almadan, tek bir Türkçe arayüzde ve tek token bakiyesiyle kullan. Görsel üretme de dahil.</p>
+      <div class="lp-cta">
+        <a href="/login?tab=register" class="lp-btn lp-btn-lg lp-guest-only" data-i18n="lp.hero.cta1">✦ Ücretsiz Hesap Aç</a>
+        <a href="/chat" class="lp-btn lp-btn-lg lp-auth-only" data-i18n="lp.nav.toChat">Sohbete Dön →</a>
+        <a href="/chat" class="lp-btn-ghost lp-btn-lg lp-guest-only" data-i18n="lp.hero.cta2">Önce Sistemi İncele →</a>
+      </div>
+      <p class="lp-note lp-guest-only" data-i18n="lp.hero.note">Kayıt olmadan sistemi gezebilirsin — mesaj göndermek için hesap gerekir.</p>
+    </section>
+
+    <section class="lp-stats">
+      <div class="lp-stat"><span class="lp-stat-num">Tek</span><span class="lp-stat-label" data-i18n="lp.stat1">Bakiye · tüm yapay zekalar</span></div>
+      <div class="lp-stat"><span class="lp-stat-num">30 sn</span><span class="lp-stat-label" data-i18n="lp.stat2">Hesap açma süresi</span></div>
+      <div class="lp-stat"><span class="lp-stat-num">2K</span><span class="lp-stat-label" data-i18n="lp.stat3">Görsel çözünürlüğü</span></div>
+      <div class="lp-stat"><span class="lp-stat-num">TR · EN</span><span class="lp-stat-label" data-i18n="lp.stat4">Arayüz dili</span></div>
+    </section>
+
+    <section class="lp-section">
+      <h2 class="lp-title" data-i18n-html="lp.models.title">Hangi <span>yapay zekalar</span> var?</h2>
+      <p class="lp-subtitle" data-i18n="lp.models.sub">Hepsi tek bakiyeyle. Sağlayıcılar yeni model çıkardıkça panel de güncellenir — sen hep en yenisini kullanırsın.</p>
+      <div class="lp-grid">
+        <article class="lp-card">
+          <span class="lp-tag hot" data-i18n="lp.tag.popular">En Popüler</span>
+          <div class="lp-card-visual" style="--pc:#D97757">
+            <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true"><g fill="none" stroke="#D97757" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="2.5" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><line x1="3.77" y1="7.25" x2="20.23" y2="16.75"/><line x1="7.25" y1="3.77" x2="16.75" y2="20.23"/><line x1="16.75" y1="3.77" x2="7.25" y2="20.23"/><line x1="20.23" y1="7.25" x2="3.77" y2="16.75"/></g></svg>
+          </div>
+          <div class="lp-card-body">
+            <h3>Claude <span class="lp-by">by Anthropic</span></h3>
+            <p data-i18n="lp.models.claude">Günlük sorulardan zor analize ve uzun koda kadar. Hızlı ve ekonomikten en güçlüsüne kadar farklı seviyeler.</p>
+          </div>
+        </article>
+        <article class="lp-card">
+          <div class="lp-card-visual" style="--pc:#10a37f">
+            <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true"><path fill="#10a37f" d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071.006l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071-.006l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.025l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.68zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/></svg>
+          </div>
+          <div class="lp-card-body">
+            <h3>GPT <span class="lp-by">by OpenAI</span></h3>
+            <p data-i18n="lp.models.gpt">Profesyonel işler için güçlü seçenekler; günlük kullanım için hızlı ve ekonomik alternatifler.</p>
+          </div>
+        </article>
+        <article class="lp-card">
+          <div class="lp-card-visual" style="--pc:#4A96E3">
+            <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true"><defs><linearGradient id="lpgem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4796E3"/><stop offset="50%" stop-color="#8A4FE3"/><stop offset="100%" stop-color="#D96570"/></linearGradient></defs><path fill="url(#lpgem)" d="M12 2c.4 3.3 1.5 5.6 3.3 7.4C17.1 11.2 19.4 12.3 22 12c-2.6.4-4.9 1.5-6.7 3.3C13.5 17.1 12.4 19.4 12 22c-.4-2.6-1.5-4.9-3.3-6.7C6.9 13.5 4.6 12.4 2 12c2.6-.4 4.9-1.5 6.7-3.3C10.5 6.9 11.6 4.6 12 2z"/></svg>
+          </div>
+          <div class="lp-card-body">
+            <h3>Gemini <span class="lp-by">by Google</span></h3>
+            <p data-i18n="lp.models.gemini">Anında yanıt isteyen işler ya da daha detaylı, kapsamlı çıktı gereken işler için.</p>
+          </div>
+        </article>
+        <article class="lp-card">
+          <span class="lp-tag" data-i18n="lp.tag.image">2K Kalite</span>
+          <div class="lp-card-visual" style="--pc:#a855f7"><span class="lp-card-emoji">🎨</span></div>
+          <div class="lp-card-body">
+            <h3 data-i18n="lp.models.imgTitle">Görsel Oluşturma</h3>
+            <p data-i18n="lp.models.image">Yüksek çözünürlüklü görsel üret; sonraki mesajda "şunu ekle" diyerek aynı görseli düzenle.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <h2 class="lp-title" data-i18n-html="lp.how.title">Nasıl <span>çalışır?</span></h2>
+      <div class="lp-steps">
+        <div class="lp-step">
+          <span class="lp-step-num">1</span>
+          <h3 data-i18n="lp.how.s1t">Hesap aç</h3>
+          <p data-i18n="lp.how.s1">E-posta ve şifre yeterli — 30 saniye sürer.</p>
+        </div>
+        <div class="lp-step">
+          <span class="lp-step-num">2</span>
+          <h3 data-i18n="lp.how.s2t">Bakiye yükle</h3>
+          <p data-i18n="lp.how.s2">Aldığın kodu girersin, token anında hesabına geçer.</p>
+        </div>
+        <div class="lp-step">
+          <span class="lp-step-num">3</span>
+          <h3 data-i18n="lp.how.s3t">Kullan</h3>
+          <p data-i18n="lp.how.s3">Tek bakiyeyle tüm modeller. Güçlü model daha çok token harcar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <h2 class="lp-title" data-i18n-html="lp.why.title">Neden <span>biz?</span></h2>
+      <ul class="lp-list">
+        <li data-i18n-html="lp.why.1"><strong>Tek panel, tek bakiye</strong> — her yapay zekaya ayrı ayrı abone olmana gerek yok.</li>
+        <li data-i18n-html="lp.why.2"><strong>Türkçe arayüz ve destek</strong> — tek tıkla İngilizceye de geçer.</li>
+        <li data-i18n-html="lp.why.3"><strong>Şeffaf takip</strong> — kalan bakiyen ve hangi modele ne harcadığın açıkça görünür.</li>
+        <li data-i18n-html="lp.why.4"><strong>Görsel üretme ve galeri</strong> — ürettiğin görseller tek yerde.</li>
+        <li data-i18n-html="lp.why.5"><strong>PDF / Word / Excel / PowerPoint indirme</strong> — cevapları tek tıkla kaydet.</li>
+        <li data-i18n-html="lp.why.6"><strong>Telefona kurulabilir</strong> — ana ekranına ekle, uygulama gibi açılsın.</li>
+      </ul>
+    </section>
+
+    <section class="lp-final">
+      <h2 data-i18n="lp.final.title">Önce gör, sonra karar ver</h2>
+      <p data-i18n="lp.final.sub">Sistemi kayıt olmadan gezebilirsin. Beğenirsen hesap açıp token yüklemen yeterli.</p>
+      <div class="lp-cta">
+        <a href="/chat" class="lp-btn lp-btn-lg" data-i18n="lp.final.cta">Sistemi İncele →</a>
+        <a href="/login?tab=register" class="lp-btn-ghost lp-btn-lg lp-guest-only" data-i18n="lp.nav.signup">Hesap Aç</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-in">
+
+      <nav class="lp-fcol">
+        <span class="lp-fcol-title" data-i18n="lp.f.explore">Keşfet</span>
+        <a href="/chat" data-i18n="lp.f.chat">Sohbete Başla</a>
+        <a href="/blog" data-i18n="lp.nav.blog">Blog</a>
+        <a href="/sss" data-i18n="lp.nav.faq">SSS</a>
+      </nav>
+
+      <div class="lp-fcenter">
+        <a href="/" class="wm-logo" title="Ana sayfa">
+          <img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon">
+          <span class="wm-logo-text">
+            <span class="wm-logo-name">CHAT<b>BOT</b></span>
+          </span>
+        </a>
+        <p class="lp-fslogan" data-i18n="lp.f.slogan">Tek bakiye, tüm yapay zekalar.</p>
+      </div>
+
+      <nav class="lp-fcol right">
+        <span class="lp-fcol-title" data-i18n="lp.f.account">Hesap</span>
+        <a href="/login" data-i18n="lp.nav.login">Giriş Yap</a>
+        <a href="/login?tab=register" data-i18n="lp.nav.signup">Hesap Aç</a>
+        <a href="/kvkk" data-i18n="lp.nav.kvkk">Gizlilik / KVKK</a>
+      </nav>
+
+    </div>
+
+    <div class="lp-fbottom">
+      <span class="lp-copy">© 2026 Chatbot</span>
+      <span class="lp-fbadge"><span class="lp-fdot"></span><span data-i18n="lp.f.status">Sistem çalışıyor</span></span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      function sync() { var el = document.getElementById('lpLangLabel'); if (el && window.i18n) el.textContent = window.i18n.lang === 'tr' ? 'EN' : 'TR'; }
+      var orig = window.setLang;
+      window.setLang = function (l) { if (orig) orig(l); sync(); };
+      sync();
+    });
+  </script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

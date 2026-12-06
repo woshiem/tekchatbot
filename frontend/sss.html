@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sıkça Sorulan Sorular — Chatbot</title>
+  <meta name="description" content="Token neye göre azalır, nasıl düşürülür, hangi modeller var, görsel nasıl üretilir, verileriniz nasıl korunur? Chatbot hakkında sık sorulan sorular.">
+  <link rel="canonical" href="https://tekchatbot.vercel.app/sss">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chatbot">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://tekchatbot.vercel.app/sss">
+  <meta property="og:title" content="Sıkça Sorulan Sorular — Chatbot">
+  <meta property="og:description" content="Token, modeller, görsel üretme, gizlilik — merak edilenler tek sayfada.">
+  <meta property="og:image" content="https://tekchatbot.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tekchatbot.vercel.app/og.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chatbot">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .sss-wrap { max-width: 760px; margin: 0 auto; }
+    .sss-intro { color: var(--text-muted); font-size: 14px; margin-bottom: 22px; line-height: 1.6; }
+    .faq { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+    .faq summary { cursor: pointer; padding: 16px 18px; font-size: 15px; font-weight: 600; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; color: var(--accent); font-size: 20px; font-weight: 400; flex-shrink: 0; transition: transform 0.2s; }
+    .faq[open] summary::after { transform: rotate(45deg); }
+    .faq summary:hover { background: var(--surface2); }
+    .faq-body { padding: 0 18px 16px; color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+    .faq-body strong { color: var(--text); }
+    .faq-body code { background: var(--surface2); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+    .faq-cat { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin: 22px 0 8px; }
+  </style>
+</head>
+<body class="dash-page">
+
+  <header class="dash-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <div class="dash-nav">
+      <a href="/chat" class="header-link" data-i18n="nav.backToChat">← Sohbete Dön</a>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="sss-wrap">
+      <div class="dash-title-row"><h1 data-i18n="sss.title">Sıkça Sorulan Sorular</h1></div>
+      <p class="sss-intro" data-i18n="sss.intro">Aklına takılanların çoğu burada. Bulamadığın bir şey olursa bizimle iletişime geçebilirsin.</p>
+
+      <div class="faq-cat" data-i18n="sss.cat.token">Token & Ücretlendirme</div>
+
+      <details class="faq" open>
+        <summary data-i18n="sss.q1">Tokenım neye göre azalıyor?</summary>
+        <div class="faq-body" data-i18n-html="sss.a1"></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="sss.q2">Token harcamamı nasıl düşürebilirim?</summary>
+        <div class="faq-body" data-i18n-html="sss.a2"></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="sss.q3">Tokenımı nasıl artırabilirim?</summary>
+        <div class="faq-body" data-i18n-html="sss.a3"></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="sss.q8">Neden bizi tercih etmelisiniz?</summary>
+        <div class="faq-body" data-i18n-html="sss.a8"></div>
+      </details>
+
+      <div class="faq-cat" data-i18n="sss.cat.models">Modeller</div>
+
+      <details class="faq">
+        <summary data-i18n="sss.q5">Hangi modeller var, farkları ne?</summary>
+        <div class="faq-body" data-i18n-html="sss.a5"></div>
+      </details>
+
+      <div class="faq-cat" data-i18n="sss.cat.features">Özellikler</div>
+
+      <details class="faq">
+        <summary data-i18n="sss.q6">Görsel oluşturabilir veya düzenleyebilir miyim?</summary>
+        <div class="faq-body" data-i18n-html="sss.a6"></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="sss.q15">Hangi dosyaları yükleyebilirim?</summary>
+        <div class="faq-body" data-i18n-html="sss.a15"></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="sss.q7">Cevapları Word / Excel / PowerPoint / PDF olarak kaydedebilir miyim?</summary>
+        <div class="faq-body" data-i18n-html="sss.a7"></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="sss.q12">Telefonuma uygulama olarak kurabilir miyim?</summary>
+        <div class="faq-body" data-i18n-html="sss.a12"></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="sss.q13">Sohbetleri nasıl düzenlerim (sabitleme, klasör, sesli okuma)?</summary>
+        <div class="faq-body" data-i18n-html="sss.a13"></div>
+      </details>
+
+      <div class="faq-cat" data-i18n="sss.cat.privacy">Güvenlik & Gizlilik</div>
+
+      <details class="faq">
+        <summary data-i18n="sss.q9">Sohbetlerim nerede saklanıyor, başkaları görebilir mi?</summary>
+        <div class="faq-body" data-i18n-html="sss.a9"></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="sss.q16">Mesajlarımı ne kadar süre saklıyorsunuz?</summary>
+        <div class="faq-body" data-i18n-html="sss.a16"></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="sss.q11">Verilerim nasıl korunuyor?</summary>
+        <div class="faq-body" data-i18n-html="sss.a11"></div>
+      </details>
+
+    </div>
+  </main>
+
+  <script>
+    // FAQPage structured data — sayfadaki GÖRÜNEN soru/cevaplardan üretilir.
+    // Cevaplar i18n ile dolduğu için burada üretmek, Google'ın gördüğüyle
+    // kullanıcının gördüğünün birebir aynı kalmasını garanti eder.
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        var items = [];
+        document.querySelectorAll('details.faq').forEach(function (d) {
+          var q = d.querySelector('summary');
+          var a = d.querySelector('.faq-body');
+          if (!q || !a) return;
+          var text = (a.innerText || a.textContent || '').trim();
+          if (!q.textContent.trim() || !text) return;
+          items.push({
+            '@type': 'Question',
+            'name': q.textContent.trim(),
+            'acceptedAnswer': { '@type': 'Answer', 'text': text }
+          });
+        });
+        if (!items.length) return;
+        var s = document.createElement('script');
+        s.type = 'application/ld+json';
+        s.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          'mainEntity': items
+        });
+        document.head.appendChild(s);
+      } catch (e) {}
+    });
+  </script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

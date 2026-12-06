@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yapay Zekadan İyi Cevap Alma: Prompt Yazma Rehberi | Chatbot</title>
+  <meta name="description" content="Aynı yapay zeka, kime iyi kime kötü cevap veriyor? Fark soruda. Daha iyi cevap almanın somut yolları ve sık yapılan hatalar.">
+  <link rel="canonical" href="https://tekchatbot.vercel.app/blog/iyi-prompt-yazma-rehberi">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Chatbot">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://tekchatbot.vercel.app/blog/iyi-prompt-yazma-rehberi">
+  <meta property="og:title" content="Yapay Zekadan İyi Cevap Alma: Prompt Yazma Rehberi | Chatbot">
+  <meta property="og:description" content="Aynı yapay zeka, kime iyi kime kötü cevap veriyor? Fark soruda. Daha iyi cevap almanın somut yolları ve sık yapılan hatalar.">
+  <meta property="og:image" content="https://tekchatbot.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zekadan İyi Cevap Alma: Prompt Yazma Rehberi | Chatbot">
+  <meta name="twitter:description" content="Aynı yapay zeka, kime iyi kime kötü cevap veriyor? Fark soruda. Daha iyi cevap almanın somut yolları ve sık yapılan hatalar.">
+  <meta name="twitter:image" content="https://tekchatbot.vercel.app/og.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Yapay Zekadan İyi Cevap Alma: Prompt Yazma Rehberi",
+    "description": "Aynı yapay zeka, kime iyi kime kötü cevap veriyor? Fark soruda. Daha iyi cevap almanın somut yolları ve sık yapılan hatalar.",
+    "image": "https://tekchatbot.vercel.app/og.png",
+    "author": { "@type": "Organization", "name": "Chatbot", "url": "https://tekchatbot.vercel.app/" },
+    "publisher": { "@type": "Organization", "name": "Chatbot", "logo": { "@type": "ImageObject", "url": "https://tekchatbot.vercel.app/favicon.svg" } },
+    "datePublished": "2026-07-17",
+    "dateModified": "2026-07-17",
+    "mainEntityOfPage": "https://tekchatbot.vercel.app/blog/iyi-prompt-yazma-rehberi",
+    "inLanguage": "tr-TR"
+  }
+  </script>
+</head>
+<body class="blog-page">
+
+  <header class="blog-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <nav class="blog-nav">
+      <button class="lp-icon-btn" data-theme-toggle onclick="toggleTheme()" title="Tema">☀️</button>
+      <a href="/blog" class="lp-btn-ghost">Blog</a>
+      <a href="/chat" class="lp-btn">Sistemi İncele</a>
+    </nav>
+  </header>
+
+  <main class="blog-container">
+    <article class="blog-article">
+      <div class="blog-breadcrumb">
+        <a href="/blog">Blog</a> › Rehber
+      </div>
+      <h1>Yapay Zekadan İyi Cevap Alma: Prompt Yazma Rehberi</h1>
+      <div class="article-meta"><b>Chatbot</b> · 17 Temmuz 2026 · 5 dk okuma</div>
+
+                    <p>
+                      "Yapay zeka işe yaramıyor" diyenlerle "hayatımı kurtardı" diyenler çoğu zaman
+                      <b>aynı aracı</b> kullanıyor. Aradaki fark neredeyse tamamen <b>soruyu nasıl sorduklarında</b>.
+                      İyi haber: bu öğrenilebilir bir beceri ve birkaç kural işin %90'ını hallediyor.
+                    </p>
+
+                    <h2>1. Bağlam ver</h2>
+                    <p>
+                      Yapay zeka senin kim olduğunu, ne yaptığını, neye ihtiyacın olduğunu bilmez.
+                      "Bir e-posta yaz" dersen ortalama bir e-posta alırsın.
+                    </p>
+                    <p>
+                      <b>Bunun yerine:</b> <i>"Bir yazılım şirketinde proje yöneticisiyim. Müşteriye teslim tarihinin
+                      bir hafta gecikeceğini bildiren, özür dileyen ama profesyonel duran, kısa bir e-posta yaz."</i>
+                    </p>
+
+                    <h2>2. Rol ver</h2>
+                    <p>
+                      "Deneyimli bir editör gibi davran", "yeni başlayan birine anlatır gibi açıkla",
+                      "işe alım uzmanı gözüyle değerlendir" — bu tarz ifadeler cevabın seviyesini ve tonunu
+                      belirgin şekilde değiştirir.
+                    </p>
+
+                    <h2>3. Formatı söyle</h2>
+                    <p>
+                      Ne şekilde istediğini söylemezsen, düz uzun bir paragraf alırsın. Söyle:
+                    </p>
+                    <ul>
+                      <li>"maddeler halinde"</li>
+                      <li>"tablo olarak"</li>
+                      <li>"en fazla 5 cümle"</li>
+                      <li>"önce özet, sonra detay"</li>
+                    </ul>
+
+                    <h2>4. Örnek göster</h2>
+                    <p>
+                      Bu, en güçlü ve en az kullanılan yöntem. İstediğin çıktıya benzer <b>bir örnek</b> verirsen,
+                      yapay zeka üslubu ve yapıyı doğrudan yakalar. "Şu tarzda yaz:" deyip bir paragraf yapıştırmak,
+                      üç paragraflık açıklamadan daha etkilidir.
+                    </p>
+
+                    <h2>5. Kötü cevabı düzelt, baştan başlama</h2>
+                    <p>
+                      Cevap tutmadıysa yeni sohbet açıp sıfırdan sormak yerine, <b>aynı sohbette</b> ne istemediğini
+                      söyle: "çok resmî oldu, daha samimi yaz", "ikinci maddeyi detaylandır, gerisini at".
+                      Yapay zeka bağlamı koruyarak düzeltir.
+                    </p>
+
+                    <div class="blog-note">
+                      <p>
+                        <b>Ama dikkat:</b> Aynı sohbette çok fazla düzeltme turu yaparsan geçmiş şişer ve harcaman artar.
+                        Üç-dört turdan sonra hala olmuyorsa, elde ettiğin en iyi versiyonu alıp <b>yeni bir sohbette</b>
+                        net bir tarifle devam etmek daha verimlidir.
+                      </p>
+                    </div>
+
+                    <h2>6. "Bilmiyorum" demesine izin ver</h2>
+                    <p>
+                      Yapay zekalar boşluk bırakmaktansa uydurmaya meyillidir. <i>"Emin değilsen emin olmadığını
+                      söyle"</i> demek, uydurma riskini belirgin şekilde azaltır. Kritik konularda (sağlık, hukuk,
+                      finans) çıkan bilgiyi <b>mutlaka</b> doğrula — bu rehberdeki hiçbir yöntem o zorunluluğu ortadan kaldırmaz.
+                    </p>
+
+                    <h2>7. Düşünmesini iste</h2>
+                    <p>
+                      Zor bir problemde <i>"adım adım düşün"</i> demek, doğrudan cevap istemekten belirgin şekilde
+                      daha iyi sonuç verir. Özellikle matematik, mantık ve çok adımlı planlamada fark yaratır.
+                    </p>
+
+                    <h2>Sık yapılan hatalar</h2>
+                    <ul>
+                      <li><b>Tek kelimelik sorular:</b> "CV" yerine ne için, hangi pozisyona, hangi deneyimle olduğunu söyle.</li>
+                      <li><b>Aynı anda beş iş istemek:</b> Böl. Her mesajda tek bir net iş, daha iyi sonuç verir.</li>
+                      <li><b>Alakasız geçmişin üstüne sormak:</b> Konu değiştiyse yeni sohbet aç — hem cevap netleşir hem harcaman düşer.</li>
+                      <li><b>İlk cevapta pes etmek:</b> İlk çıktı bir taslaktır. Asıl değer, üstüne konuşarak ortaya çıkar.</li>
+                    </ul>
+
+                    <div class="blog-cta">
+                      <h3>Öğrendiklerini hemen dene</h3>
+                      <p>Panelde hazır şablonlar da var: CV, kod hata ayıklama, özet çıkarma, çeviri ve daha fazlası.</p>
+                      <a href="/chat" class="blog-cta-btn">Üyeliksiz İncele →</a>
+                    </div>
+      <a href="/blog" class="blog-back">← Tüm yazılar</a>
+    </article>
+
+                <div class="blog-more">
+                  <h3>Bunlar da ilgini çekebilir</h3>
+                  <div class="blog-more-list">
+                    <a href="/blog/yapay-zeka-abonelik-mi-token-mi">Yapay Zeka İçin Aylık Abonelik mi, Token Bakiyesi mi? Hangisi Daha Ucuz?</a>
+                    <a href="/blog/hangi-yapay-zekayi-secmeliyim">Hangi Yapay Zekayı Ne Zaman Kullanmalı? Sade Bir Seçim Rehberi</a>
+                    <a href="/blog/token-nedir-nasil-tasarruf-edilir">Token Nedir, Neye Göre Harcanır ve Nasıl Tasarruf Edilir?</a>
+                    <a href="/blog/yapay-zeka-ile-gorsel-olusturma">Yapay Zeka ile Görsel Oluşturma: Sıfırdan Başlangıç Rehberi</a>
+                  </div>
+                </div>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-in">
+
+      <nav class="lp-fcol">
+        <span class="lp-fcol-title">Keşfet</span>
+        <a href="/chat">Sohbete Başla</a>
+        <a href="/blog">Blog</a>
+        <a href="/sss">SSS</a>
+      </nav>
+
+      <div class="lp-fcenter">
+        <a href="/chat" class="wm-logo">
+          <img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon">
+          <span class="wm-logo-text">
+            <span class="wm-logo-name">CHAT<b>BOT</b></span>
+          </span>
+        </a>
+        <p class="lp-fslogan">Tek bakiye, tüm yapay zekalar.</p>
+      </div>
+
+      <nav class="lp-fcol right">
+        <span class="lp-fcol-title">Hesap</span>
+        <a href="/login">Giriş Yap</a>
+        <a href="/login?tab=register">Hesap Aç</a>
+        <a href="/kvkk">Gizlilik / KVKK</a>
+      </nav>
+
+    </div>
+
+    <div class="lp-fbottom">
+      <span class="lp-copy">© 2026 Chatbot</span>
+      <span class="lp-fbadge"><span class="lp-fdot"></span>Sistem çalışıyor</span>
+    </div>
+  </footer>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

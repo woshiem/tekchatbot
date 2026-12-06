@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kullanım Paneli — Chatbot</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chatbot">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="dash-page">
+
+  <header class="dash-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <div class="dash-nav">
+      <a href="/balance" class="header-link" data-i18n="nav.addBalance">💳 Bakiye Yükle</a>
+      <a href="/sss" class="header-link" data-i18n="chat.faq">Yardım / SSS</a>
+      <a href="/chat" class="header-link" data-i18n="nav.backToChat">← Sohbete Dön</a>
+      <span class="nav-sep"></span>
+      <button class="btn-ghost" onclick="logout()" data-i18n="nav.logout">Çıkış Yap</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="dash-title-row">
+      <h1 data-i18n="dash.title">Kullanım Paneli</h1>
+      <span class="dash-user" id="dashUser"></span>
+    </div>
+
+    <div class="dash-info-banner">
+      <span class="dib-icon">ℹ️</span>
+      <p data-i18n-html="dash.infoBanner">
+        Harcanan token miktarı; <strong>seçtiğiniz modele</strong>, yazdığınız mesaja,
+        yapay zekanın verdiği <strong>cevabın uzunluğuna</strong> ve işlemin karmaşıklığına göre belirlenir.
+        Token tüketimini <strong>biz belirlemiyoruz</strong> — sağlayıcı şirketlerin (Anthropic, Google)
+        belirlediği token ücretlendirme mantığını kullanıyoruz.
+      </p>
+    </div>
+
+    <!-- İstatistik kartları -->
+    <div class="dash-stats">
+      <div class="dash-card">
+        <p class="dc-label" data-i18n="dash.balance">💎 Token Bakiyesi</p>
+        <p class="dc-value accent" id="dBalance">—</p>
+        <p class="dc-sub" id="dPlan"></p>
+      </div>
+      <div class="dash-card">
+        <p class="dc-label" data-i18n="dash.convs">Sohbet Sayısı</p>
+        <p class="dc-value" id="dConvs">—</p>
+        <p class="dc-sub" data-i18n="dash.total">toplam</p>
+      </div>
+      <div class="dash-card">
+        <p class="dc-label" data-i18n="dash.totalUsed">Toplam Kullanılan</p>
+        <p class="dc-value" id="dTotal">—</p>
+        <p class="dc-sub" data-i18n="dash.allModels">tüm modeller (token)</p>
+      </div>
+    </div>
+
+    <!-- Modele göre kullanım -->
+    <div class="dash-section">
+      <h2><span data-i18n="dash.byModel">Modele Göre Kullanım</span> <span class="section-sub" data-i18n="dash.allTime">tüm zamanlar (token)</span></h2>
+      <div class="model-usage" id="modelUsage"></div>
+    </div>
+
+    <!-- Günlük kullanım grafiği -->
+    <div class="dash-section">
+      <h2><span data-i18n="dash.dailyTitle">Günlük Token Kullanımı</span> <span class="section-sub" data-i18n="dash.last30">son 30 gün</span></h2>
+      <div class="chart-wrap" id="chartWrap">
+        <div class="chart-bars" id="chartBars"></div>
+        <div class="chart-labels" id="chartLabels"></div>
+      </div>
+    </div>
+
+    <!-- Son sohbetler -->
+    <div class="dash-section">
+      <h2 data-i18n="dash.recentChats">Son Sohbetler</h2>
+      <div class="conv-table-wrap">
+        <table class="conv-table">
+          <thead>
+            <tr>
+              <th data-i18n="dash.colTitle">Başlık</th>
+              <th data-i18n="dash.colModel">Model</th>
+              <th data-i18n="dash.colTokens">Kullanılan Token</th>
+              <th data-i18n="dash.colLast">Son Aktif</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="convTableBody">
+            <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px" data-i18n="dash.loading">Yükleniyor…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/localdb.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yapay Zeka Verilerimi Saklıyor mu? Gizlilik ve Güvenlik Rehberi | Chatbot</title>
+  <meta name="description" content="Yapay zekaya yazdıkların nereye gidiyor, saklanıyor mu, model eğitiminde kullanılıyor mu? Uygulama ile API farkı, paylaşmaman gerekenler ve pratik güvenlik önerileri.">
+  <link rel="canonical" href="https://tekchatbot.vercel.app/blog/yapay-zeka-verilerimi-sakliyor-mu">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Chatbot">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://tekchatbot.vercel.app/blog/yapay-zeka-verilerimi-sakliyor-mu">
+  <meta property="og:title" content="Yapay Zeka Verilerimi Saklıyor mu? Gizlilik ve Güvenlik Rehberi | Chatbot">
+  <meta property="og:description" content="Yapay zekaya yazdıkların nereye gidiyor, saklanıyor mu, model eğitiminde kullanılıyor mu? Uygulama ile API farkı, paylaşmaman gerekenler ve pratik güvenlik önerileri.">
+  <meta property="og:image" content="https://tekchatbot.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zeka Verilerimi Saklıyor mu? Gizlilik ve Güvenlik Rehberi | Chatbot">
+  <meta name="twitter:description" content="Yapay zekaya yazdıkların nereye gidiyor, saklanıyor mu, model eğitiminde kullanılıyor mu? Uygulama ile API farkı, paylaşmaman gerekenler ve pratik güvenlik önerileri.">
+  <meta name="twitter:image" content="https://tekchatbot.vercel.app/og.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Yapay Zeka Verilerimi Saklıyor mu? Gizlilik ve Güvenlik Rehberi",
+    "description": "Yapay zekaya yazdıkların nereye gidiyor, saklanıyor mu, model eğitiminde kullanılıyor mu? Uygulama ile API farkı, paylaşmaman gerekenler ve pratik güvenlik önerileri.",
+    "image": "https://tekchatbot.vercel.app/og.png",
+    "author": { "@type": "Organization", "name": "Chatbot", "url": "https://tekchatbot.vercel.app/" },
+    "publisher": { "@type": "Organization", "name": "Chatbot", "logo": { "@type": "ImageObject", "url": "https://tekchatbot.vercel.app/favicon.svg" } },
+    "datePublished": "2026-08-28",
+    "dateModified": "2026-08-28",
+    "mainEntityOfPage": "https://tekchatbot.vercel.app/blog/yapay-zeka-verilerimi-sakliyor-mu",
+    "inLanguage": "tr-TR"
+  }
+  </script>
+</head>
+<body class="blog-page">
+
+  <header class="blog-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <nav class="blog-nav">
+      <button class="lp-icon-btn" data-theme-toggle onclick="toggleTheme()" title="Tema">☀️</button>
+      <a href="/blog" class="lp-btn-ghost">Blog</a>
+      <a href="/chat" class="lp-btn">Sistemi İncele</a>
+    </nav>
+  </header>
+
+  <main class="blog-container">
+    <article class="blog-article">
+      <div class="blog-breadcrumb">
+        <a href="/blog">Blog</a> › Rehber
+      </div>
+      <h1>Yapay Zeka Verilerimi Saklıyor mu? Gizlilik ve Güvenlik Rehberi</h1>
+      <div class="article-meta"><b>Chatbot</b> · 28 Ağustos 2026 · 6 dk okuma</div>
+
+      <p>
+        Yapay zekaya bir iş sözleşmesi, müşteri listesi ya da özel bir mesele yazmadan önce
+        çoğu insanın aklından geçen soru şu: <b>bu yazdıklarım nereye gidiyor?</b> Cevabı
+        "hepsi aynı" değil — ve aradaki fark, çoğu kişinin bilmediği bir ayrımdan çıkıyor.
+      </p>
+
+      <h2>En kritik ayrım: uygulama mı, API mı?</h2>
+      <p>
+        Aynı yapay zeka modeline iki farklı yoldan ulaşabilirsin ve bu iki yolun veri politikası
+        <b>birbirinden farklıdır</b>:
+      </p>
+      <ul>
+        <li>
+          <b>Tüketici uygulamaları</b> (sitesinden ya da mobil uygulamasından girdiğin sürüm):
+          Bu sürümlerde sohbetlerin, ayarlarına bağlı olarak <b>modelin geliştirilmesinde
+          kullanılabilir</b>. Genelde bunu kapatan bir ayar vardır ama çoğu kişi hiç bakmaz.
+        </li>
+        <li>
+          <b>API üzerinden erişim</b> (geliştiricilerin ve bizim gibi panellerin kullandığı yol):
+          Anthropic, Google ve OpenAI'ın API şartlarında, <b>API ile gönderilen verilerin model
+          eğitiminde kullanılmadığı</b> belirtilir.
+        </li>
+      </ul>
+      <div class="blog-note">
+        <p>
+          Yani "ChatGPT verilerimi eğitimde kullanıyor" cümlesi <b>uygulama</b> için doğru
+          olabilirken, <b>API</b> için aynı şey geçerli değildir. Kullandığın hizmetin hangisi
+          olduğunu bilmek, gizlilik konusunda en çok işine yarayacak bilgi.
+        </p>
+      </div>
+
+      <h2>"Kullanılmıyor" ile "hiç saklanmıyor" aynı şey değil</h2>
+      <p>
+        Burada dürüst olmak gerekir: verinin eğitimde kullanılmaması, <b>hiçbir yerde
+        tutulmadığı</b> anlamına gelmez. Sağlayıcılar kötüye kullanımı denetlemek ve yasal
+        yükümlülükleri için verileri belirli sürelerle saklayabilir. Ayrıca sohbet geçmişini
+        sana geri gösteren her hizmet, o geçmişi <b>bir yerde tutuyor</b> demektir — aksi
+        mümkün değil.
+      </p>
+      <p>
+        Doğru soru "saklanıyor mu" değil, <b>"kim erişebiliyor, ne kadar süre duruyor ve
+        silebiliyor muyum"</b>. İyi bir hizmet bu üçünü açıkça yazar.
+      </p>
+
+      <h2>Asla yazmaman gerekenler</h2>
+      <p>
+        Politika ne kadar iyi olursa olsun, bazı bilgileri hiçbir yapay zekaya vermemek en
+        sağlıklısı:
+      </p>
+      <ul>
+        <li><b>Şifreler, API anahtarları, kurtarma kodları</b> — kod yardımı isterken bile; anahtarı <code>XXXX</code> ile değiştir.</li>
+        <li><b>Kart bilgileri ve tam kimlik/TC numaraları.</b></li>
+        <li><b>Başkalarının kişisel verileri</b> — müşteri listesi, çalışan özlük bilgileri, hasta kaydı. Bunlar senin değil, onların verisi ve KVKK kapsamında sorumluluğu sende.</li>
+        <li><b>Gizlilik sözleşmesiyle korunan iş belgeleri</b> — şirketinin bu konuda bir politikası olabilir, önce ona bak.</li>
+      </ul>
+      <p>
+        Pratik yöntem: belgeyi vermeden önce <b>isimleri ve numaraları değiştir.</b> "Ahmet Yılmaz,
+        TC 123..." yerine "Müşteri A" yaz. Yapay zeka işi yine yapar, veri dışarı çıkmaz.
+      </p>
+
+      <h2>Bir hizmeti değerlendirirken bakılacaklar</h2>
+      <ul>
+        <li><b>Gizlilik/KVKK metni var mı</b> ve okunabilir mi? Yoksa bu başlı başına bir cevaptır.</li>
+        <li><b>Hangi sağlayıcılara veri gittiği yazıyor mu?</b> Şeffaf hizmetler bunu listeler.</li>
+        <li><b>Sohbetlerini ve hesabını silebiliyor musun?</b> Silme seçeneği olmayan yerden uzak dur.</li>
+        <li><b>Şifreler nasıl saklanıyor?</b> "Geri çevrilemez şekilde hash'lenir" ifadesi aranan cevaptır.</li>
+        <li><b>Paylaşılan hesap mı satıyorlar?</b> Sana birinin e-posta+şifresi veriliyorsa, o sohbetleri hesabın asıl sahibi de görebilir.</li>
+      </ul>
+
+      <div class="blog-note">
+        <p>
+          <b>Bizde nasıl:</b> Sohbetler API üzerinden işlenir ve sunucumuzda saklanmaz; mesajların,
+          cevaplar ve ürettiğin görseller yalnızca senin cihazında durur. Şifreler geri çevrilemez
+          şekilde saklanır, hesabını istediğin an silebilirsin. Hangi verinin hangi sağlayıcıya gittiğini
+          <a href="/kvkk">KVKK sayfamızda</a> tek tek yazdık.
+        </p>
+      </div>
+
+      <h2>Küçük ama etkili alışkanlıklar</h2>
+      <p>
+        Hassas bir konuyu konuştuğun sohbeti <b>iş bitince sil</b>. Ortak kullanılan bir
+        bilgisayarda oturumunu kapat. Ve şunu unutma: yapay zekanın sana verdiği cevap da
+        gizli değildir — birine ilettiğinde artık senin sorumluluğundadır.
+      </p>
+
+      <div class="blog-cta">
+        <h3>Şeffaf çalışan bir panel</h3>
+        <p>Hangi verinin nereye gittiği açıkça yazılı. Kayıt olmadan sistemi inceleyebilirsin.</p>
+        <a href="/chat" class="blog-cta-btn">Üyeliksiz İncele →</a>
+      </div>
+      <a href="/blog" class="blog-back">← Tüm yazılar</a>
+    </article>
+
+    <div class="blog-more">
+      <h3>Bunlar da ilgini çekebilir</h3>
+      <div class="blog-more-list">
+        <a href="/blog/yapay-zeka-neden-uyduruyor">Yapay Zeka Neden Uyduruyor? Halüsinasyon ve Korunma Yolları</a>
+        <a href="/blog/turkiyeden-chatgpt-plus-claude-pro-nasil-alinir">Türkiye'den Yabancı Kartsız ChatGPT Plus / Claude Pro Nasıl Alınır?</a>
+        <a href="/blog/claude-chatgpt-gemini-karsilastirma">Claude, ChatGPT ve Gemini Karşılaştırması: Hangisi Ne İçin En İyi?</a>
+        <a href="/blog/yapay-zeka-abonelik-mi-token-mi">Yapay Zeka İçin Aylık Abonelik mi, Token Bakiyesi mi? Hangisi Daha Ucuz?</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-in">
+
+      <nav class="lp-fcol">
+        <span class="lp-fcol-title">Keşfet</span>
+        <a href="/chat">Sohbete Başla</a>
+        <a href="/blog">Blog</a>
+        <a href="/sss">SSS</a>
+      </nav>
+
+      <div class="lp-fcenter">
+        <a href="/chat" class="wm-logo">
+          <img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon">
+          <span class="wm-logo-text">
+            <span class="wm-logo-name">CHAT<b>BOT</b></span>
+          </span>
+        </a>
+        <p class="lp-fslogan">Tek bakiye, tüm yapay zekalar.</p>
+      </div>
+
+      <nav class="lp-fcol right">
+        <span class="lp-fcol-title">Hesap</span>
+        <a href="/login">Giriş Yap</a>
+        <a href="/login?tab=register">Hesap Aç</a>
+        <a href="/kvkk">Gizlilik / KVKK</a>
+      </nav>
+
+    </div>
+
+    <div class="lp-fbottom">
+      <span class="lp-copy">© 2026 Chatbot</span>
+      <span class="lp-fbadge"><span class="lp-fdot"></span>Sistem çalışıyor</span>
+    </div>
+  </footer>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

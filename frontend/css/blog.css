@@ -1,0 +1,167 @@
+/* ─── BLOG — mor tema ─── */
+
+.blog-page {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(800px 420px at 82% -8%, rgba(124, 58, 237, 0.13), transparent 60%),
+    radial-gradient(620px 380px at 6% 20%, rgba(142, 68, 255, 0.08), transparent 55%);
+  background-repeat: no-repeat;
+  font-family: 'Poppins', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  display: flex; flex-direction: column;
+}
+
+/* Header — landing ile aynı */
+.blog-header {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 12px 30px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.blog-nav { display: flex; align-items: center; gap: 9px; }
+
+.blog-container { max-width: 860px; margin: 0 auto; padding: 0 24px 60px; width: 100%; box-sizing: border-box; flex: 1; }
+
+/* ── Blog index hero ── */
+.blog-hero { text-align: center; padding: 54px 0 40px; }
+.blog-hero h1 { color: var(--text); font-size: 36px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; }
+.blog-hero h1 span { color: #8e44ff; text-shadow: 0 0 24px rgba(142, 68, 255, 0.4); }
+.blog-hero p { color: var(--text-muted); font-size: 15.5px; line-height: 1.7; max-width: 580px; margin: 0 auto; }
+
+/* ── Makale kartları listesi ── */
+.blog-list { display: flex; flex-direction: column; gap: 18px; }
+.blog-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 15px; padding: 24px 26px; display: block; text-decoration: none;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.blog-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, #8e44ff 65%, transparent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), 0 0 18px rgba(142, 68, 255, 0.16);
+}
+.blog-card-meta {
+  color: #8e44ff; font-size: 11px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; display: block;
+}
+.blog-card h2 { color: var(--text); font-size: 20px; font-weight: 700; margin-bottom: 9px; line-height: 1.35; }
+.blog-card p { color: var(--text-muted); font-size: 13.5px; line-height: 1.65; margin-bottom: 12px; }
+.blog-read-more { color: #8e44ff; font-size: 13px; font-weight: 600; }
+
+/* ── Tekil makale ── */
+.blog-article {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 40px 46px; margin-top: 26px;
+}
+.blog-breadcrumb { color: var(--text-muted); font-size: 12.5px; margin-bottom: 22px; }
+.blog-breadcrumb a { color: #8e44ff; text-decoration: none; }
+.blog-breadcrumb a:hover { text-decoration: underline; }
+
+.blog-article h1 { color: var(--text); font-size: 30px; font-weight: 800; line-height: 1.3; margin-bottom: 12px; letter-spacing: -0.02em; }
+.article-meta {
+  color: var(--text-muted); font-size: 12.5px; margin-bottom: 30px;
+  padding-bottom: 18px; border-bottom: 1px dashed var(--border);
+}
+.article-meta b { color: #8e44ff; }
+
+.blog-article h2 { color: #8e44ff; font-size: 21px; font-weight: 700; margin: 32px 0 13px; }
+.blog-article h3 { color: var(--text); font-size: 16.5px; font-weight: 600; margin: 24px 0 9px; }
+.blog-article p { color: var(--text-muted); font-size: 14.5px; line-height: 1.82; margin-bottom: 15px; }
+.blog-article ul, .blog-article ol { margin: 0 0 17px 22px; color: var(--text-muted); font-size: 14.5px; line-height: 1.82; }
+.blog-article ul li { list-style: disc; margin-bottom: 7px; }
+.blog-article ol li { list-style: decimal; margin-bottom: 7px; }
+.blog-article b, .blog-article strong { color: var(--text); font-weight: 600; }
+.blog-article a { color: #8e44ff; text-decoration: none; border-bottom: 1px dashed rgba(142, 68, 255, 0.45); }
+.blog-article a:hover { color: #b06bff; }
+
+/* Bilgi kutusu */
+.blog-note {
+  background: color-mix(in srgb, var(--surface2) 80%, transparent);
+  border-left: 3px solid #8e44ff; border-radius: 0 10px 10px 0;
+  padding: 14px 18px; margin: 20px 0;
+}
+.blog-note p { margin: 0; font-size: 13.5px; }
+
+/* Tablo */
+.blog-table-wrap { overflow-x: auto; margin: 18px 0; }
+.blog-article table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
+.blog-article th, .blog-article td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+.blog-article th { color: var(--text); font-weight: 600; background: var(--surface2); }
+.blog-article td { color: var(--text-muted); }
+
+/* Makale sonu CTA */
+.blog-cta {
+  background:
+    radial-gradient(320px 140px at 50% 0%, rgba(142, 68, 255, 0.16), transparent 70%),
+    var(--surface2);
+  border: 1px solid color-mix(in srgb, #8e44ff 40%, transparent);
+  border-radius: 14px; padding: 26px 24px; margin: 34px 0 6px; text-align: center;
+}
+.blog-cta h3 { color: var(--text); font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+.blog-cta p { color: var(--text-muted); font-size: 13.5px; margin-bottom: 16px; }
+.blog-cta-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #8e44ff, #7c3aed);
+  color: #fff !important; font-weight: 700; font-size: 14px;
+  padding: 12px 28px; border-radius: 11px; text-decoration: none; border-bottom: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.blog-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(142, 68, 255, 0.4); }
+
+.blog-back { display: inline-block; margin-top: 26px; color: var(--text-muted); font-size: 13.5px; text-decoration: none; }
+.blog-back:hover { color: #8e44ff; }
+
+/* Sonraki okumalar */
+.blog-more { margin-top: 34px; }
+.blog-more h3 { color: var(--text); font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.blog-more-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.blog-more-list a {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+  padding: 13px 15px; color: var(--text); font-size: 13.5px; font-weight: 500;
+  text-decoration: none; line-height: 1.45; transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.blog-more-list a:hover { border-color: color-mix(in srgb, #8e44ff 55%, transparent); transform: translateY(-2px); }
+
+html[data-theme="light"] .blog-hero h1 span { text-shadow: none; }
+html[data-theme="light"] .blog-page {
+  background-image:
+    radial-gradient(800px 420px at 82% -8%, rgba(124, 58, 237, 0.07), transparent 60%),
+    radial-gradient(620px 380px at 6% 20%, rgba(142, 68, 255, 0.04), transparent 55%);
+}
+
+@media (max-width: 760px) {
+  .blog-header { padding: 10px 16px; }
+  .blog-container { padding: 0 16px 46px; }
+  .blog-hero { padding: 36px 0 28px; }
+  .blog-hero h1 { font-size: 26px; }
+  .blog-hero p { font-size: 14px; }
+  .blog-card { padding: 19px 18px; }
+  .blog-card h2 { font-size: 17px; }
+  .blog-article { padding: 26px 20px; border-radius: 14px; }
+  .blog-article h1 { font-size: 22px; }
+  .blog-article h2 { font-size: 18px; }
+  .blog-article p, .blog-article ul, .blog-article ol { font-size: 14px; }
+  .blog-more-list { grid-template-columns: 1fr; }
+}
+
+/* Dar telefonlar: logo (167 px) + 3 buton (212 px) 360 px'e sigmiyordu; "Sistemi Incele"
+   ekrandan tasip iki satira kiriliyordu. Marka adi hicbir genislikte kesilmez; sirayla:
+   dolgu daralir → "Blog" linki gizlenir (breadcrumb ve "Tum yazilar"da zaten var) →
+   logo kuculur → en darda tema dugmesi gizlenir. */
+@media (max-width: 420px) {
+  .blog-header { padding: 10px 12px; gap: 8px; }
+  .blog-nav { gap: 6px; }
+  .blog-nav .lp-btn, .blog-nav .lp-btn-ghost { padding: 8px 10px; font-size: 12.5px; white-space: nowrap; }
+}
+@media (max-width: 400px) {
+  .blog-nav .lp-btn-ghost { display: none; }
+}
+@media (max-width: 340px) {
+  .blog-header .wm-logo-icon { width: 30px; height: 30px; }
+  .blog-header .wm-logo-name { font-size: 14px; letter-spacing: 1px; }
+}
+@media (max-width: 300px) {
+  .blog-header .lp-icon-btn { display: none; }
+}

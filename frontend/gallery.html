@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Görsel Galerisi — Chatbot</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chatbot">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .gal-wrap { max-width: 1000px; margin: 0 auto; }
+    .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+    .gal-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .gal-imgbox { position: relative; aspect-ratio: 1/1; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .gal-imgbox img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gal-imgbox .ph { color: var(--text-muted); font-size: 22px; }
+    .gal-meta { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .gal-cap { font-size: 12px; color: var(--text-muted); line-height: 1.4; max-height: 34px; overflow: hidden; }
+    .gal-acts { display: flex; gap: 6px; }
+    .gal-btn { flex: 1; text-align: center; background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 0; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; font-family: inherit; transition: all 0.15s; }
+    .gal-btn:hover { border-color: var(--accent); }
+    .gal-btn.del:hover { border-color: #ef4444; color: #ef4444; }
+    .gal-empty { text-align: center; color: var(--text-muted); font-size: 14px; padding: 50px 20px; line-height: 1.6; }
+    .gal-empty a { color: var(--accent); }
+    .gal-note { font-size: 12.5px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 13px; margin-bottom: 14px; line-height: 1.5; }
+    @media (max-width: 480px) { .gal-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; } }
+  </style>
+</head>
+<body class="dash-page">
+
+  <header class="dash-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <div class="dash-nav">
+      <a href="/balance" class="header-link" data-i18n="nav.addBalance">💳 Bakiye Yükle</a>
+      <a href="/chat" class="header-link" data-i18n="nav.backToChat">← Sohbete Dön</a>
+      <span class="nav-sep"></span>
+      <button class="btn-ghost" onclick="logout()" data-i18n="nav.logout">Çıkış Yap</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="dash-title-row">
+      <h1 data-i18n="gallery.title">Görsel Galerisi</h1>
+      <span class="dash-user" id="galCount"></span>
+    </div>
+
+    <div class="gal-wrap">
+      <div class="gal-note" data-i18n="gallery.retention">🔒 Görseller yalnızca bu cihazda saklanır. Tarayıcı verilerini silerseniz görseller de silinir; saklamak istediklerinizi indirin ya da sohbet yedeği alın.</div>
+      <div class="gal-grid" id="galGrid"></div>
+      <div class="gal-empty" id="galEmpty" style="display:none">
+        <span data-i18n="gallery.empty">Henüz oluşturulmuş görsel yok.</span><br>
+        <a href="/chat" data-i18n="gallery.create">🎨 Görsel oluşturmaya başla</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/localdb.js"></script>
+  <script src="/js/gallery.js"></script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

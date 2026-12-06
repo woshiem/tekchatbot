@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş Yap — Chatbot</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chatbot">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <style>
+    body.auth-page { font-family: 'Poppins', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(700px 400px at 75% -5%, rgba(124, 58, 237, 0.15), transparent 60%),
+        radial-gradient(560px 340px at 10% 30%, rgba(142, 68, 255, 0.09), transparent 55%);
+      background-repeat: no-repeat; }
+  </style>
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+
+    <a href="/chat" class="wm-logo auth-logo">
+      <img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon">
+      <span class="wm-logo-text">
+        <span class="wm-logo-name">CHAT<b>BOT</b></span>
+      </span>
+    </a>
+
+    <div class="auth-card-modern">
+      <div class="tab-switcher">
+        <button class="tab active" id="tabLogin" onclick="switchTab('login')" data-i18n="auth.login">Giriş Yap</button>
+        <button class="tab" id="tabRegister" onclick="switchTab('register')" data-i18n="auth.register">Kayıt Ol</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="field">
+          <label data-i18n="auth.email">E-posta</label>
+          <input type="email" id="loginEmail" placeholder="ornek@eposta.com" data-i18n-ph="auth.ph.email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label data-i18n="auth.password">Şifre</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <p class="form-error" id="loginError"></p>
+        <button type="submit" class="submit-btn auth-submit" id="loginBtn" data-i18n="auth.login">Giriş Yap</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <div class="field">
+          <label data-i18n="auth.name">Ad Soyad</label>
+          <input type="text" id="regName" placeholder="Adınız Soyadınız" data-i18n-ph="auth.ph.name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label data-i18n="auth.email">E-posta</label>
+          <input type="email" id="regEmail" placeholder="ornek@eposta.com" data-i18n-ph="auth.ph.email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label data-i18n="auth.password">Şifre</label>
+          <input type="password" id="regPassword" placeholder="••••••••" autocomplete="new-password" minlength="6" required />
+        </div>
+        <p class="form-error" id="registerError"></p>
+        <button type="submit" class="submit-btn auth-submit" id="registerBtn" data-i18n="auth.createAccount">Hesap Oluştur</button>
+      </form>
+    </div>
+
+    <div class="auth-links">
+      <a href="/chat" class="auth-link" data-i18n="auth.backHome">← Sohbete dön</a>
+      <a href="/chat" class="auth-link accent" data-i18n="auth.peekLink">Önce sistemi incele →</a>
+    </div>
+
+  </div>
+  <script src="/js/auth.js" defer></script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

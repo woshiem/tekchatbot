@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neden Bazı Yapay Zeka Modelleri Daha Çok Token Harcar? | Chatbot</title>
+  <meta name="description" content="Aynı soruya bir model az, diğeri çok daha fazla token harcayabiliyor. Model fiyatları, çıktı maliyeti, düşünme modu, tokenizer farkı ve sohbet geçmişi bu farkı nasıl yaratıyor?">
+  <link rel="canonical" href="https://tekchatbot.vercel.app/blog/yapay-zeka-modelleri-neden-farkli-token-harcar">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Chatbot">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://tekchatbot.vercel.app/blog/yapay-zeka-modelleri-neden-farkli-token-harcar">
+  <meta property="og:title" content="Neden Bazı Yapay Zeka Modelleri Daha Çok Token Harcar? | Chatbot">
+  <meta property="og:description" content="Aynı soruya bir model az, diğeri çok daha fazla token harcayabiliyor. Model fiyatları, çıktı maliyeti, düşünme modu, tokenizer farkı ve sohbet geçmişi bu farkı nasıl yaratıyor?">
+  <meta property="og:image" content="https://tekchatbot.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Neden Bazı Yapay Zeka Modelleri Daha Çok Token Harcar? | Chatbot">
+  <meta name="twitter:description" content="Aynı soruya bir model az, diğeri çok daha fazla token harcayabiliyor. Model fiyatları, çıktı maliyeti, düşünme modu, tokenizer farkı ve sohbet geçmişi bu farkı nasıl yaratıyor?">
+  <meta name="twitter:image" content="https://tekchatbot.vercel.app/og.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Neden Bazı Yapay Zeka Modelleri Daha Çok Token Harcar?",
+    "description": "Aynı soruya bir model az, diğeri çok daha fazla token harcayabiliyor. Model fiyatları, çıktı maliyeti, düşünme modu, tokenizer farkı ve sohbet geçmişi bu farkı nasıl yaratıyor?",
+    "image": "https://tekchatbot.vercel.app/og.png",
+    "author": { "@type": "Organization", "name": "Chatbot", "url": "https://tekchatbot.vercel.app/" },
+    "publisher": { "@type": "Organization", "name": "Chatbot", "logo": { "@type": "ImageObject", "url": "https://tekchatbot.vercel.app/favicon.svg" } },
+    "datePublished": "2026-09-14",
+    "dateModified": "2026-10-08",
+    "mainEntityOfPage": "https://tekchatbot.vercel.app/blog/yapay-zeka-modelleri-neden-farkli-token-harcar",
+    "inLanguage": "tr-TR"
+  }
+  </script>
+</head>
+<body class="blog-page">
+
+  <header class="blog-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <nav class="blog-nav">
+      <button class="lp-icon-btn" data-theme-toggle onclick="toggleTheme()" title="Tema">☀️</button>
+      <a href="/blog" class="lp-btn-ghost">Blog</a>
+      <a href="/chat" class="lp-btn">Sistemi İncele</a>
+    </nav>
+  </header>
+
+  <main class="blog-container">
+    <article class="blog-article">
+      <div class="blog-breadcrumb">
+        <a href="/blog">Blog</a> › Rehber
+      </div>
+      <h1>Neden Bazı Yapay Zeka Modelleri Daha Çok Token Harcar?</h1>
+      <div class="article-meta"><b>Chatbot</b> · 14 Eylül 2026 · 6 dk okuma</div>
+
+      <p>
+        Aynı soruyu önce hızlı bir modele, sonra en üst seviye bir modele soruyorsunuz. Cevaplar
+        birbirine benziyor ama bakiyenizden düşen miktar <b>katlarca farklı</b>. İlk akla gelen
+        "bir hata var" olur. Aslında yok; bu farkın arkasında birbirini büyüten birkaç sebep var.
+        Hepsini bilince tokeninizi çok daha bilinçli kullanırsınız.
+      </p>
+
+      <h2>1. Modellerin gerçek fiyatları çok farklı</h2>
+      <p>
+        Yapay zeka sağlayıcıları modellerini <b>milyon token başına</b> fiyatlandırıyor ve bu
+        fiyatlar model seviyesine göre büyük farklar gösteriyor. Örneğin Anthropic'in resmî
+        fiyatlarına göre:
+      </p>
+      <ul>
+        <li><b>Claude Haiku 5.5:</b> 0,10 dolar girdi, 0,50 dolar çıktı (100 bin tokene kadar olan isteklerde)</li>
+        <li><b>Claude Opus 5.5:</b> 4 dolar girdi, 20 dolar çıktı</li>
+        <li><b>Claude Fable 5.1:</b> 10 dolar girdi, 50 dolar çıktı</li>
+      </ul>
+      <p>
+        Yani aynı ailedeki en güçlü model, en hızlı modelin <b>100 katı</b> fiyatında. Tek bir
+        bakiyeyle birçok farklı modeli kullanabilmeniz için panelimizde her modelin tüketimi,
+        o modelin maliyetine göre bir katsayıyla hesaplanıyor. Model kartlarındaki
+        <b>💰 rozetleri</b> tam da bunu gösterir: rozet ne kadar doluysa model tokeni o kadar hızlı
+        tüketir.
+      </p>
+
+      <h2>2. Çıktı, girdiden çok daha pahalı</h2>
+      <p>
+        Sizin yazdığınız metin (girdi) ile modelin ürettiği metin (çıktı) aynı fiyatta değildir.
+        Yukarıdaki örneklerde de gördüğünüz gibi, sağlayıcıların çoğunda <b>çıktı token'ı girdi
+        token'ından yaklaşık 5 kat pahalıdır</b>. Bu yüzden:
+      </p>
+      <ul>
+        <li>Kısa bir soruya gelen <b>uzun bir cevap</b>, uzun bir soruya gelen kısa cevaptan daha pahalıya gelir.</li>
+        <li>"Üç maddede özetle" gibi uzunluk sınırı koymak doğrudan tasarruf sağlar.</li>
+        <li>Model gereksiz yere uzun açıklama yapıyorsa, bunu açıkça istemediğinizi belirtmek işe yarar.</li>
+      </ul>
+
+      <h2>3. Görünmeyen "düşünme" metni</h2>
+      <p>
+        Bazı modeller cevap vermeden önce, ekranda görmediğiniz bir <b>düşünme metni</b> üretir ve
+        bu metin de çıktı olarak faturalanır. Ekranda üç satırlık bir cevap görürken arka planda
+        yüzlerce token'lık bir müsvedde yazılmış olabilir. Özellikle bazı üst seviye modellerde
+        düşünme kapatılamaz. Bu konunun tamamını
+        <a href="/blog/yapay-zeka-dusunme-modu-nedir">düşünme modu yazımızda</a> anlattık.
+      </p>
+
+      <h2>4. Aynı metin, farklı sayıda token</h2>
+      <p>
+        "Token" sabit bir birim değildir; her model metni kendi yöntemiyle parçalara böler. Bu
+        yönteme <b>tokenizer</b> denir ve modelden modele değişir. Somut bir örnek: Anthropic'in
+        açıklamasına göre Claude'un yeni nesil modelleri (Opus 5.5, Sonnet 5.5 ve Fable gibi), daha
+        yeni bir tokenizer kullandığı için <b>aynı metin için yaklaşık %30 daha fazla token</b>
+        üretir.
+      </p>
+      <p>
+        Dil de fark yaratır. Tokenizer'lar ağırlıklı olarak İngilizce metinle eğitildiği için,
+        Türkçe gibi ekler alan dillerde aynı anlamı taşıyan bir metin genellikle
+        <b>daha fazla token'a bölünür</b>.
+      </p>
+
+      <div class="blog-note">
+        <p>
+          <b>Bu yüzden:</b> İki farklı modelin "aynı metin için" harcadığı token sayısını birebir
+          karşılaştırmak yanıltıcı olabilir. Önemli olan tek tek token sayısı değil, işin toplam
+          maliyetidir.
+        </p>
+      </div>
+
+      <h2>5. Sohbet uzadıkça her mesaj pahalanır</h2>
+      <p>
+        Yapay zekanın gerçek anlamda bir hafızası yoktur. Her yeni mesajda o ana kadarki
+        <b>tüm sohbet baştan modele gönderilir</b>. Kırkıncı mesajınızda model, önceki otuz dokuz
+        mesajı da yeniden okur. Uzun bir sohbette veya büyük bir dosya yüklediğinizde maliyetin
+        katlanarak artmasının sebebi budur. Detaylar için
+        <a href="/blog/yapay-zekaya-dosya-yukleme">dosya yükleme rehberimize</a> bakabilirsiniz.
+      </p>
+
+      <h2>Tokeninizi nasıl kontrol altında tutarsınız?</h2>
+      <ul>
+        <li><b>İşe uygun model seçin.</b> Çeviri, özet ve e-posta için hızlı modeller yeterli. Ağır modelleri gerçekten zor işlere saklayın. <a href="/blog/hangi-yapay-zekayi-secmeliyim">Model seçim rehberi</a> bu konuda yardımcı olur.</li>
+        <li><b>Cevap uzunluğunu sınırlayın.</b> Çıktı pahalı olduğu için en etkili tasarruf yöntemi budur.</li>
+        <li><b>Konu değişince yeni sohbet açın.</b> Alakasız bir soruyu uzun bir sohbetin içinde sormak, tüm geçmişi boşuna yeniden gönderir.</li>
+        <li><b>Büyük dosyaların sadece gerekli kısmını yükleyin.</b> 200 sayfa yerine ilgili 10 sayfa, maliyeti ciddi biçimde düşürür.</li>
+      </ul>
+      <p>
+        Token kavramının temellerini merak ediyorsanız
+        <a href="/blog/token-nedir-nasil-tasarruf-edilir">token nedir, nasıl tasarruf edilir</a>
+        yazımızla başlayabilirsiniz.
+      </p>
+
+      <div class="blog-note">
+        <p>
+          <b>Özetle:</b> Modeller arasındaki tüketim farkı bir hata değil; model fiyatları, çıktı
+          maliyeti, düşünme metni, tokenizer farkı ve sohbet uzunluğunun birleşik sonucudur. Bu
+          beş etkeni bildiğinizde, aynı bakiyeyle çok daha fazla iş çıkarırsınız.
+        </p>
+      </div>
+
+      <div class="blog-cta">
+        <h3>Her işe doğru modeli seçin</h3>
+        <p>Hızlı modellerden en güçlülerine kadar Claude, ChatGPT ve Gemini tek panelde, tek bakiyede.</p>
+        <a href="/chat" class="blog-cta-btn">Üyeliksiz İncele →</a>
+      </div>
+      <a href="/blog" class="blog-back">← Tüm yazılar</a>
+    </article>
+
+    <div class="blog-more">
+      <h3>Bunlar da ilgini çekebilir</h3>
+      <div class="blog-more-list">
+        <a href="/blog/token-nedir-nasil-tasarruf-edilir">Token Nedir, Nasıl Tasarruf Edilir?</a>
+        <a href="/blog/yapay-zeka-dusunme-modu-nedir">Yapay Zekada "Düşünme" Modu Nedir? Tokeninizi Nasıl Etkiler?</a>
+        <a href="/blog/gpt-6-astra-nedir">GPT-6 Astra Nedir? Kimler İçin Mantıklı, Kimler İçin Gereksiz?</a>
+        <a href="/blog/hangi-yapay-zekayi-secmeliyim">Hangi Yapay Zekayı Ne Zaman Kullanmalı? Sade Bir Seçim Rehberi</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-in">
+
+      <nav class="lp-fcol">
+        <span class="lp-fcol-title">Keşfet</span>
+        <a href="/chat">Sohbete Başla</a>
+        <a href="/blog">Blog</a>
+        <a href="/sss">SSS</a>
+      </nav>
+
+      <div class="lp-fcenter">
+        <a href="/chat" class="wm-logo">
+          <img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon">
+          <span class="wm-logo-text">
+            <span class="wm-logo-name">CHAT<b>BOT</b></span>
+          </span>
+        </a>
+        <p class="lp-fslogan">Tek bakiye, tüm yapay zekalar.</p>
+      </div>
+
+      <nav class="lp-fcol right">
+        <span class="lp-fcol-title">Hesap</span>
+        <a href="/login">Giriş Yap</a>
+        <a href="/login?tab=register">Hesap Aç</a>
+        <a href="/kvkk">Gizlilik / KVKK</a>
+      </nav>
+
+    </div>
+
+    <div class="lp-fbottom">
+      <span class="lp-copy">© 2026 Chatbot</span>
+      <span class="lp-fbadge"><span class="lp-fdot"></span>Sistem çalışıyor</span>
+    </div>
+  </footer>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

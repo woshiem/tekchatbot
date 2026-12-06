@@ -1,0 +1,109 @@
+.kvkk-page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.kvkk-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  position: sticky; top: 0; z-index: 10;
+}
+.kvkk-brand {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.kvkk-back {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+.kvkk-back:hover { color: var(--text); }
+
+.kvkk-head-right { display: flex; align-items: center; gap: 14px; }
+.kvkk-lang {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px; font-weight: 600;
+  padding: 5px 10px; border-radius: 7px;
+  cursor: pointer; font-family: inherit;
+  transition: all 0.15s;
+}
+.kvkk-lang:hover { color: var(--text); border-color: var(--accent); }
+
+.kvkk-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 28px 80px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.kvkk-main h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.kvkk-updated {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 32px;
+}
+
+.kvkk-main h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-top: 28px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.kvkk-main p, .kvkk-main li {
+  color: #c0c0c0;
+  font-size: 14.5px;
+}
+
+.kvkk-main p { margin-bottom: 12px; }
+
+.kvkk-main ul {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+.kvkk-main li { margin-bottom: 6px; }
+
+.kvkk-main a {
+  color: #a78bfa;
+  text-decoration: none;
+}
+.kvkk-main a:hover { text-decoration: underline; }
+
+.kvkk-main code {
+  background: var(--surface);
+  border-radius: 4px;
+  font-size: 13px;
+  padding: 1px 6px;
+}
+
+.kvkk-main strong { color: var(--text); font-weight: 600; }
+
+.kvkk-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+  padding-top: 24px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .kvkk-header { padding: 11px 16px; }
+  .kvkk-main { padding: 24px 18px 60px; }
+  .kvkk-main h1 { font-size: 21px; }
+  .kvkk-main h2 { font-size: 15px; margin-top: 22px; }
+  .kvkk-main p, .kvkk-main li { font-size: 13.5px; }
+}

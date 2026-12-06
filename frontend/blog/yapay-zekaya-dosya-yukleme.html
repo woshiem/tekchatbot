@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yapay Zekaya Dosya Yükleme: PDF, Görsel ve Kod Dosyalarıyla Çalışma | Chatbot</title>
+  <meta name="description" content="Hangi dosya türleri yapay zekaya yüklenebilir, Word ve Excel neden sorun çıkarır, taranmış PDF neden okunmaz? Dosyayla çalışmanın pratik kuralları ve token tuzakları.">
+  <link rel="canonical" href="https://tekchatbot.vercel.app/blog/yapay-zekaya-dosya-yukleme">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Chatbot">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://tekchatbot.vercel.app/blog/yapay-zekaya-dosya-yukleme">
+  <meta property="og:title" content="Yapay Zekaya Dosya Yükleme: PDF, Görsel ve Kod Dosyalarıyla Çalışma | Chatbot">
+  <meta property="og:description" content="Hangi dosya türleri yapay zekaya yüklenebilir, Word ve Excel neden sorun çıkarır, taranmış PDF neden okunmaz? Dosyayla çalışmanın pratik kuralları ve token tuzakları.">
+  <meta property="og:image" content="https://tekchatbot.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zekaya Dosya Yükleme: PDF, Görsel ve Kod Dosyalarıyla Çalışma | Chatbot">
+  <meta name="twitter:description" content="Hangi dosya türleri yapay zekaya yüklenebilir, Word ve Excel neden sorun çıkarır, taranmış PDF neden okunmaz? Dosyayla çalışmanın pratik kuralları ve token tuzakları.">
+  <meta name="twitter:image" content="https://tekchatbot.vercel.app/og.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Yapay Zekaya Dosya Yükleme: PDF, Görsel ve Kod Dosyalarıyla Çalışma",
+    "description": "Hangi dosya türleri yapay zekaya yüklenebilir, Word ve Excel neden sorun çıkarır, taranmış PDF neden okunmaz? Dosyayla çalışmanın pratik kuralları ve token tuzakları.",
+    "image": "https://tekchatbot.vercel.app/og.png",
+    "author": { "@type": "Organization", "name": "Chatbot", "url": "https://tekchatbot.vercel.app/" },
+    "publisher": { "@type": "Organization", "name": "Chatbot", "logo": { "@type": "ImageObject", "url": "https://tekchatbot.vercel.app/favicon.svg" } },
+    "datePublished": "2026-09-10",
+    "dateModified": "2026-09-10",
+    "mainEntityOfPage": "https://tekchatbot.vercel.app/blog/yapay-zekaya-dosya-yukleme",
+    "inLanguage": "tr-TR"
+  }
+  </script>
+</head>
+<body class="blog-page">
+
+  <header class="blog-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <nav class="blog-nav">
+      <button class="lp-icon-btn" data-theme-toggle onclick="toggleTheme()" title="Tema">☀️</button>
+      <a href="/blog" class="lp-btn-ghost">Blog</a>
+      <a href="/chat" class="lp-btn">Sistemi İncele</a>
+    </nav>
+  </header>
+
+  <main class="blog-container">
+    <article class="blog-article">
+      <div class="blog-breadcrumb">
+        <a href="/blog">Blog</a> › Rehber
+      </div>
+      <h1>Yapay Zekaya Dosya Yükleme: PDF, Görsel ve Kod Dosyalarıyla Çalışma</h1>
+      <div class="article-meta"><b>Chatbot</b> · 10 Eylül 2026 · 7 dk okuma</div>
+
+      <p>
+        Yapay zekanın en güçlü kullanımı, ona <b>kendi belgenizi vermek</b>. Sözleşmeyi yapıştırıp
+        "riskli maddeler neler" diye sormak, ekran görüntüsünü atıp "bu hatayı çöz" demek,
+        tabloyu yükleyip özet istemek... Ama dosya yüklemenin de kendi kuralları var: bazı
+        formatlar sorunsuz okunur, bazıları hiç okunmaz, bazıları da farkında olmadan
+        <b>tokeninizi eritir</b>.
+      </p>
+
+      <h2>Sorunsuz çalışan formatlar</h2>
+      <ul>
+        <li><b>Görseller (JPG, PNG, WebP, GIF).</b> Model görseli gerçekten "görür": ekran görüntüsündeki hata mesajını okur, fotoğraftaki belgeyi çözer, grafiği yorumlar.</li>
+        <li><b>PDF.</b> İçindeki metin çıkarılır ve modele verilir. Sözleşme, şartname, makale, fatura için en pratik yol.</li>
+        <li><b>Düz metin ve veri dosyaları.</b> <code>.txt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>, <code>.xml</code>, <code>.log</code>, <code>.sql</code> gibi dosyalar doğrudan okunur.</li>
+        <li><b>Kod dosyaları.</b> <code>.js</code>, <code>.ts</code>, <code>.py</code>, <code>.java</code>, <code>.c</code>, <code>.cpp</code>, <code>.go</code>, <code>.rb</code>, <code>.rs</code> ve benzerleri sorunsuz.</li>
+        <li><b>ZIP arşivleri.</b> İçindeki okunabilir metin dosyaları çıkarılıp modele verilir — bütün bir kod projesini tek seferde inceletmek için işe yarar.</li>
+      </ul>
+
+      <h2>Çalışmayan formatlar ve çözümü</h2>
+
+      <h3>Word, Excel, PowerPoint</h3>
+      <p>
+        <code>.docx</code>, <code>.xlsx</code> ve <code>.pptx</code> dosyaları aslında sıkıştırılmış
+        birer paket; içlerindeki metin düz halde durmaz. Bu yüzden çoğu sohbet arayüzü bunları
+        okuyamaz.
+      </p>
+      <p>
+        <b>Çözüm çok basit:</b> dosyayı <b>PDF olarak kaydedin</b> ve öyle yükleyin. Word'de
+        "Farklı Kaydet → PDF", Excel'de aynı şekilde. İçerik birebir korunur ve model rahatça okur.
+        Excel için ikinci bir yol daha var: sayfayı <b>CSV olarak dışa aktarmak</b> — tablo işleri
+        için genelde daha da temiz sonuç verir.
+      </p>
+
+      <h3>Taranmış (fotoğraf olan) PDF'ler</h3>
+      <p>
+        Bir PDF'in içi her zaman metin değildir. Fotokopi makinesinden çıkmış ya da telefonla
+        taranmış PDF'ler aslında <b>sayfa sayfa görsellerdir</b>; içlerinde çıkarılacak metin yoktur.
+        Böyle bir dosyayı yüklerseniz model "boş" bir belge görür.
+      </p>
+      <p>
+        <b>Çözüm:</b> sayfayı PDF yerine <b>görsel olarak</b> (ekran görüntüsü veya fotoğraf)
+        yükleyin. O zaman model belgeye bakar ve yazıyı gözüyle okur. Anlamanın kolay yolu:
+        PDF'i açıp metni <b>fareyle seçebiliyorsanız</b> içi metindir; seçemiyorsanız görseldir.
+      </p>
+
+      <div class="blog-note">
+        <p>
+          <b>Not:</b> Panelimizde tek dosya sınırı <b>10 MB</b>, okunan metin sınırı ise
+          <b>500.000 karakter</b>. Daha uzun dosyalarda ilk 500.000 karakter alınır ve size
+          kesildiği açıkça bildirilir — sessizce yarısı atılmaz.
+        </p>
+      </div>
+
+      <h2>Asıl tuzak: dosya her mesajda yeniden okunuyor</h2>
+      <p>
+        Bu, dosya yüklerken en çok tokene mal olan ve en az bilinen konu. Yapay zekanın
+        <b>hafızası yoktur</b>; her mesajda o ana kadarki tüm sohbet baştan modele gönderilir.
+        Yani 200 sayfalık bir PDF yüklediyseniz, o PDF <b>sorduğunuz her yeni soruda</b> yeniden
+        gönderilir ve yeniden ücretlendirilir.
+      </p>
+      <p>
+        Bir sohbette 10 soru sorarsanız, o belgenin bedelini kabaca 10 kez ödersiniz. Uzun
+        belgelerde farkın büyüklüğü buradan gelir.
+      </p>
+
+      <h3>Nasıl tasarruf edersiniz?</h3>
+      <ul>
+        <li><b>Sadece gereken bölümü yükleyin.</b> 200 sayfalık şartnamenin tamamı yerine ilgili 5 sayfa. En büyük tasarruf burada.</li>
+        <li><b>Önce özet çıkarttırın, sonra yeni sohbette özetle devam edin.</b> Böylece dev belge her mesajda taşınmaz.</li>
+        <li><b>Belgeyle işiniz bitince yeni sohbet açın.</b> Alakasız bir soruyu aynı sohbette sormak, o dosyayı boş yere yeniden gönderir.</li>
+        <li><b>Sorularınızı toplu sorun.</b> Tek mesajda "şu 5 şeyi çıkar" demek, 5 ayrı mesajdan çok daha ucuz.</li>
+      </ul>
+      <p>
+        Bu mantığın tamamı için <a href="/blog/token-nedir-nasil-tasarruf-edilir">token nedir, nasıl tasarruf edilir</a> yazımıza bakın.
+      </p>
+
+      <h2>Dosyayla iyi sonuç almanın püf noktaları</h2>
+      <ul>
+        <li><b>Ne istediğinizi dosyayla birlikte yazın.</b> Sadece dosya atıp "bak" demeyin; "bu sözleşmede aleyhime olan maddeleri listele" gibi net bir görev verin.</li>
+        <li><b>"Sadece bu belgeye dayanarak cevapla" deyin.</b> Modelin kendi hafızasından uydurma ihtimalini ciddi biçimde düşürür — <a href="/blog/yapay-zeka-neden-uyduruyor">neden uydurduğunu</a> ayrıca anlattık.</li>
+        <li><b>Uzun belgede sayfa/bölüm belirtin.</b> "12. maddeyi açıkla" demek, tüm belgeyi taratmaktan daha isabetli sonuç verir.</li>
+        <li><b>Birden fazla küçük dosyayı tek seferde yükleyebilirsiniz.</b> Karşılaştırma isteyeceksiniz diye ayrı ayrı göndermeyin.</li>
+      </ul>
+
+      <h2>Neyi yüklememelisiniz</h2>
+      <p>
+        Teknik olarak yükleyebilirsiniz ama yüklememeniz gerekenler var: <b>TC kimlik numarası,
+        kart bilgisi, şifre, müşteri listesi ve sözleşmelerdeki kişisel veriler.</b> Bir belgeyi
+        incelettirecekseniz bu alanları önce karartın veya silin — çoğu zaman analiz için zaten
+        gerekli değildirler. Konunun tamamı için <a href="/blog/yapay-zeka-verilerimi-sakliyor-mu">verileriniz saklanıyor mu</a> yazımıza göz atın.
+      </p>
+
+      <div class="blog-note">
+        <p>
+          <b>Özetle:</b> PDF, görsel, metin ve kod dosyaları sorunsuz; Word/Excel için PDF veya
+          CSV'ye çevirin; taranmış belgeleri görsel olarak yükleyin. Ve unutmayın — yüklediğiniz
+          dosya <b>her mesajda yeniden okunur</b>, o yüzden kısa tutun ve işiniz bitince yeni
+          sohbet açın.
+        </p>
+      </div>
+
+      <div class="blog-cta">
+        <h3>Belgenizi yükleyip deneyin</h3>
+        <p>PDF, görsel, tablo ve kod dosyalarıyla çalışın. Claude, ChatGPT ve Gemini tek panelde, tek bakiyede.</p>
+        <a href="/chat" class="blog-cta-btn">Üyeliksiz İncele →</a>
+      </div>
+      <a href="/blog" class="blog-back">← Tüm yazılar</a>
+    </article>
+
+    <div class="blog-more">
+      <h3>Bunlar da ilgini çekebilir</h3>
+      <div class="blog-more-list">
+        <a href="/blog/yapay-zeka-ile-excel-ve-tablo">Yapay Zeka ile Excel ve Tablo İşleri: Formül, Analiz, Temizlik</a>
+        <a href="/blog/token-nedir-nasil-tasarruf-edilir">Token Nedir, Nasıl Tasarruf Edilir?</a>
+        <a href="/blog/yapay-zeka-verilerimi-sakliyor-mu">Yapay Zeka Verilerimi Saklıyor mu? Gizlilik ve Güvenlik Rehberi</a>
+        <a href="/blog/yapay-zeka-ile-kod-yazma">Yapay Zeka ile Kod Yazma: Gerçekçi Bir Rehber</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-in">
+
+      <nav class="lp-fcol">
+        <span class="lp-fcol-title">Keşfet</span>
+        <a href="/chat">Sohbete Başla</a>
+        <a href="/blog">Blog</a>
+        <a href="/sss">SSS</a>
+      </nav>
+
+      <div class="lp-fcenter">
+        <a href="/chat" class="wm-logo">
+          <img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon">
+          <span class="wm-logo-text">
+            <span class="wm-logo-name">CHAT<b>BOT</b></span>
+          </span>
+        </a>
+        <p class="lp-fslogan">Tek bakiye, tüm yapay zekalar.</p>
+      </div>
+
+      <nav class="lp-fcol right">
+        <span class="lp-fcol-title">Hesap</span>
+        <a href="/login">Giriş Yap</a>
+        <a href="/login?tab=register">Hesap Aç</a>
+        <a href="/kvkk">Gizlilik / KVKK</a>
+      </nav>
+
+    </div>
+
+    <div class="lp-fbottom">
+      <span class="lp-copy">© 2026 Chatbot</span>
+      <span class="lp-fbadge"><span class="lp-fdot"></span>Sistem çalışıyor</span>
+    </div>
+  </footer>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

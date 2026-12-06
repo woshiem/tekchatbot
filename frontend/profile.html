@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Profilim — Chatbot</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chatbot">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+  <!-- Kurulum izni (Android/masaustu Chrome, Edge) sayfa yuklenirken gelir; profile.js'ten once yakala -->
+  <script>window.__bip=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;document.dispatchEvent(new Event('bip-ready'));});</script>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .profile-wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .pcard { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .pcard h2 { font-size: 16px; margin-bottom: 16px; }
+    .avatar-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .avatar-big { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: var(--surface2);
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: 600; color: var(--accent); background-size: cover; background-position: center; flex-shrink: 0; }
+    .pfield { margin-bottom: 14px; }
+    .pfield label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+    .pinput { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 9px;
+      color: var(--text); padding: 10px 12px; font-size: 14px; font-family: inherit; outline: none; }
+    .pinput:focus { border-color: var(--accent); }
+    .pinput:disabled { opacity: 0.55; cursor: not-allowed; }
+    .pbtn { background: var(--accent); color: #fff; border: none; border-radius: 9px; padding: 10px 18px;
+      font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .pbtn:hover { background: var(--accent-hover); }
+    .pbtn.ghost { background: var(--surface2); color: var(--text); }
+    .pbtn.ghost:hover { background: var(--border); }
+    .pbtn.danger { background: #dc2626; }
+    .pbtn.danger:hover { background: #b91c1c; }
+    .danger-card { border-color: rgba(220,38,38,0.4); }
+    .danger-card h2 { color: #ef4444; }
+    .pm-input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; color: var(--text); padding: 11px 13px; font-size: 14px; font-family: inherit; outline: none; }
+    .pm-input:focus { border-color: var(--accent); }
+    .seg-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+    .seg-toggle button { background: var(--bg); color: var(--text-muted); border: none; padding: 8px 16px;
+      cursor: pointer; font-family: inherit; font-size: 13px; transition: all 0.15s; }
+    .seg-toggle button.active { background: var(--accent); color: #fff; }
+    .pnote { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+    .prow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .prow:last-of-type { margin-bottom: 0; }
+    .app-state { font-size: 14px; color: var(--text); }
+    .app-howto { font-size: 14px; line-height: 1.6; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; }
+    @media (max-width: 480px) {
+      .pcard { padding: 16px; }
+      .pcard h2 { font-size: 15px; }
+      .prow { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .seg-toggle { width: 100%; }
+      .seg-toggle button { flex: 1; }
+    }
+  </style>
+</head>
+<body class="dash-page">
+
+  <header class="dash-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <div class="dash-nav">
+      <a href="/balance" class="header-link" data-i18n="nav.addBalance">💳 Bakiye Yükle</a>
+      <a href="/sss" class="header-link" data-i18n="chat.faq">Yardım / SSS</a>
+      <a href="/chat" class="header-link" data-i18n="nav.backToChat">← Sohbete Dön</a>
+      <span class="nav-sep"></span>
+      <button class="btn-ghost" onclick="logout()" data-i18n="nav.logout">Çıkış Yap</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="dash-title-row"><h1 data-i18n="profile.title">Profilim</h1></div>
+
+    <div class="profile-wrap">
+      <!-- Profil bilgileri -->
+      <div class="pcard">
+        <h2 data-i18n="profile.info">Profil Bilgileri</h2>
+        <div class="avatar-row">
+          <div class="avatar-big" id="avatarPreview">?</div>
+          <div>
+            <input type="file" id="avatarInput" accept="image/png,image/jpeg,image/webp" hidden onchange="onAvatarPick(event)">
+            <button class="pbtn ghost" onclick="document.getElementById('avatarInput').click()" data-i18n="profile.uploadPhoto">Fotoğraf Yükle</button>
+            <button class="pbtn ghost" id="avatarRemoveBtn" onclick="removeAvatar()" style="display:none" data-i18n="profile.remove">Kaldır</button>
+            <p class="pnote" data-i18n="profile.photoNote">PNG / JPG, otomatik küçültülür (~300KB'a kadar).</p>
+          </div>
+        </div>
+        <div class="pfield" style="margin-top:18px">
+          <label data-i18n="profile.name">İsim</label>
+          <input class="pinput" id="nameInput" maxlength="40" placeholder="Adınız" data-i18n-ph="profile.ph.name">
+        </div>
+        <div class="pfield">
+          <label data-i18n="profile.emailRO">E-posta (değiştirilemez)</label>
+          <input class="pinput" id="emailInput" disabled>
+        </div>
+        <button class="pbtn" onclick="saveProfile()" data-i18n="profile.save">Kaydet</button>
+      </div>
+
+      <!-- Görünüm -->
+      <div class="pcard">
+        <h2 data-i18n="profile.appearance">Görünüm</h2>
+        <div class="prow">
+          <span data-i18n="profile.theme">Tema</span>
+          <div class="seg-toggle" id="themeSeg">
+            <button data-theme-val="dark" onclick="setThemeChoice('dark')" data-i18n="profile.themeDark">🌙 Karanlık</button>
+            <button data-theme-val="light" onclick="setThemeChoice('light')" data-i18n="profile.themeLight">☀️ Aydınlık</button>
+          </div>
+        </div>
+        <div class="prow">
+          <span data-i18n="profile.language">Dil / Language</span>
+          <div class="seg-toggle" id="langSeg">
+            <button data-lang-val="tr" onclick="setLangChoice('tr')">Türkçe</button>
+            <button data-lang-val="en" onclick="setLangChoice('en')">English</button>
+          </div>
+        </div>
+        <p class="pnote" data-i18n="profile.langNote">Dil tercihiniz kaydedilir; tüm arayüz çevirisi yakında uygulanacak.</p>
+      </div>
+
+      <!-- Uygulama olarak kur (PWA) — durum profile.js'te cihaza gore secilir -->
+      <div class="pcard" id="appCard">
+        <h2 data-i18n="profile.app">📲 Uygulama Olarak Kur</h2>
+        <p class="pnote" style="margin-top:0;margin-bottom:14px" data-i18n="profile.appNote">Chatbot'u telefonuna ya da bilgisayarına uygulama olarak kur: ana ekrandan tek dokunuşla açılır, tarayıcı çubukları olmadan tam ekran çalışır. Mağazadan indirmen gerekmez.</p>
+        <p class="app-state" id="appInstalled" hidden data-i18n="profile.appInstalled">✅ Uygulama bu cihazda yüklü. Ana ekranından açabilirsin.</p>
+        <button class="pbtn" id="appInstallBtn" hidden onclick="installApp()" data-i18n="profile.appInstallBtn">📲 Uygulamayı Yükle</button>
+        <p class="app-howto" id="appIos" hidden data-i18n-html="profile.appIos">iPhone / iPad: Safari'de alttaki <b>Paylaş</b> düğmesine (kareden yukarı çıkan ok) dokun, ardından <b>Ana Ekrana Ekle</b>'yi seç.</p>
+        <p class="app-howto" id="appManual" hidden data-i18n-html="profile.appManual">Tarayıcının menüsünü (⋮ ya da ⋯) aç ve <b>Uygulamayı yükle</b> veya <b>Ana ekrana ekle</b> seçeneğine dokun. Bu seçenek görünmüyorsa siteyi Chrome, Edge ya da Samsung Internet ile açmayı dene.</p>
+      </div>
+
+      <!-- Şifre -->
+      <div class="pcard">
+        <h2 data-i18n="profile.changePw">Şifre Değiştir</h2>
+        <p class="pnote" style="margin-top:0;margin-bottom:14px" data-i18n="profile.pwNote">
+          Güvenliğiniz için şifreniz sistemde şifrelenmiş (geri döndürülemez) saklanır — kimse, biz dahil, mevcut şifrenizi göremez.
+          Değiştirmek için mevcut şifrenizi girip yenisini belirleyin.
+        </p>
+        <div class="pfield">
+          <label data-i18n="profile.curPw">Mevcut Şifre</label>
+          <input class="pinput" type="password" id="curPw" placeholder="••••••" autocomplete="current-password">
+        </div>
+        <div class="pfield">
+          <label data-i18n="profile.newPw">Yeni Şifre</label>
+          <input class="pinput" type="password" id="newPw" placeholder="en az 6 karakter" data-i18n-ph="profile.ph.newPw" autocomplete="new-password">
+        </div>
+        <div class="pfield">
+          <label data-i18n="profile.newPw2">Yeni Şifre (tekrar)</label>
+          <input class="pinput" type="password" id="newPw2" placeholder="tekrar" data-i18n-ph="profile.ph.again" autocomplete="new-password">
+        </div>
+        <button class="pbtn" onclick="changePassword()" data-i18n="profile.updatePw">Şifreyi Güncelle</button>
+      </div>
+
+      <!-- Tehlikeli bölge: hesap silme -->
+      <div class="pcard danger-card">
+        <h2>⚠️ <span data-i18n="profile.danger">Tehlikeli Bölge</span></h2>
+        <p class="pnote" style="margin-top:0;margin-bottom:16px" data-i18n="profile.deleteNote">
+          Hesabınızı silerseniz tüm sohbetleriniz, projeleriniz ve kalan token bakiyeniz kalıcı olarak silinir. Bu işlem geri alınamaz.
+        </p>
+        <button class="pbtn danger" onclick="openDeleteAccount()" data-i18n="profile.deleteBtn">Hesabımı Sil</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/profile.js"></script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yapay Zekada "Düşünme" Modu Nedir? Tokeninizi Nasıl Etkiler? | Chatbot</title>
+  <meta name="description" content="Yapay zeka cevap vermeden önce görünmeyen bir düşünme metni yazar ve bu da tokeninizden düşer. Düşünme modu nedir, ne zaman işe yarar, ne zaman boşa gider?">
+  <link rel="canonical" href="https://tekchatbot.vercel.app/blog/yapay-zeka-dusunme-modu-nedir">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Chatbot">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://tekchatbot.vercel.app/blog/yapay-zeka-dusunme-modu-nedir">
+  <meta property="og:title" content="Yapay Zekada &quot;Düşünme&quot; Modu Nedir? Tokeninizi Nasıl Etkiler? | Chatbot">
+  <meta property="og:description" content="Yapay zeka cevap vermeden önce görünmeyen bir düşünme metni yazar ve bu da tokeninizden düşer. Düşünme modu nedir, ne zaman işe yarar, ne zaman boşa gider?">
+  <meta property="og:image" content="https://tekchatbot.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zekada &quot;Düşünme&quot; Modu Nedir? Tokeninizi Nasıl Etkiler? | Chatbot">
+  <meta name="twitter:description" content="Yapay zeka cevap vermeden önce görünmeyen bir düşünme metni yazar ve bu da tokeninizden düşer. Düşünme modu nedir, ne zaman işe yarar, ne zaman boşa gider?">
+  <meta name="twitter:image" content="https://tekchatbot.vercel.app/og.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Yapay Zekada \"Düşünme\" Modu Nedir? Tokeninizi Nasıl Etkiler?",
+    "description": "Yapay zeka cevap vermeden önce görünmeyen bir düşünme metni yazar ve bu da tokeninizden düşer. Düşünme modu nedir, ne zaman işe yarar, ne zaman boşa gider?",
+    "image": "https://tekchatbot.vercel.app/og.png",
+    "author": { "@type": "Organization", "name": "Chatbot", "url": "https://tekchatbot.vercel.app/" },
+    "publisher": { "@type": "Organization", "name": "Chatbot", "logo": { "@type": "ImageObject", "url": "https://tekchatbot.vercel.app/favicon.svg" } },
+    "datePublished": "2026-09-03",
+    "dateModified": "2026-09-03",
+    "mainEntityOfPage": "https://tekchatbot.vercel.app/blog/yapay-zeka-dusunme-modu-nedir",
+    "inLanguage": "tr-TR"
+  }
+  </script>
+</head>
+<body class="blog-page">
+
+  <header class="blog-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <nav class="blog-nav">
+      <button class="lp-icon-btn" data-theme-toggle onclick="toggleTheme()" title="Tema">☀️</button>
+      <a href="/blog" class="lp-btn-ghost">Blog</a>
+      <a href="/chat" class="lp-btn">Sistemi İncele</a>
+    </nav>
+  </header>
+
+  <main class="blog-container">
+    <article class="blog-article">
+      <div class="blog-breadcrumb">
+        <a href="/blog">Blog</a> › Rehber
+      </div>
+      <h1>Yapay Zekada "Düşünme" Modu Nedir? Tokeninizi Nasıl Etkiler?</h1>
+      <div class="article-meta"><b>Chatbot</b> · 3 Eylül 2026 · 6 dk okuma</div>
+
+      <p>
+        Kısacık bir soru sorarsınız, kısacık bir cevap gelir — ama bakiyenizden beklediğinizden
+        çok daha fazla token düşer. "Üç satır yazı yazdı, bu kadar tokeni nereye harcadı?" diye
+        düşünürsünüz. Cevap çoğu zaman <b>görmediğiniz bir metinde</b> saklıdır: modelin cevabı
+        yazmadan önce kendi kendine yaptığı <b>düşünme</b>.
+      </p>
+
+      <h2>Düşünme modu tam olarak ne?</h2>
+      <p>
+        Yeni nesil modeller cevabı doğrudan yazmak yerine, önce <b>kendilerine bir müsvedde</b>
+        hazırlayabiliyor: "soru bunu soruyor, şu ihtimal var, şunu denersem şöyle olur..." Bu
+        müsvedde ekranda görünmez, sohbete yazılmaz — ama <b>üretilmiş metindir</b> ve sağlayıcı
+        bunu tıpkı cevap gibi <b>çıktı olarak</b> faturalandırır.
+      </p>
+      <p>
+        Yani ekranda 20 kelimelik bir cevap görürsünüz, arkada 300 kelimelik bir düşünme
+        yapılmış olabilir. Ödediğiniz şey ikisinin toplamıdır.
+      </p>
+
+      <div class="blog-note">
+        <p>
+          <b>Somut bir örnek:</b> Basit bir cümleyi Türkçeye çevirtmeyi denedik. Ekrana gelen
+          cevap <b>19 token</b>. Aynı istek düşünme açıkken yapıldığında arka planda
+          <b>342 token</b> daha üretildi. Görünen iş aynı, fatura <b>18 katı</b>.
+        </p>
+      </div>
+
+      <h2>Peki neden var? İşe yaramıyor mu?</h2>
+      <p>
+        Yarıyor — ama her işte değil. Düşünme, <b>adım adım ilerlemesi gereken</b> işlerde gerçek
+        bir fark yaratır:
+      </p>
+      <ul>
+        <li><b>Çok adımlı matematik ve mantık:</b> Ara işlemleri yapmadan doğru sonuca varmak zor.</li>
+        <li><b>Karmaşık kod ve hata ayıklama:</b> "Şu ihtimali elersem geriye bu kalır" tarzı akıl yürütme işe yarar.</li>
+        <li><b>Uzun belgede çelişki bulma:</b> Parçaları birbiriyle karşılaştırmak gerekir.</li>
+        <li><b>Planlama ve strateji:</b> Seçenekleri tartmak cevabın kalitesini yükseltir.</li>
+      </ul>
+      <p>
+        Buna karşılık günlük işlerin çoğunda <b>hiçbir katkısı yoktur</b>: çeviri, özetleme,
+        metin düzeltme, e-posta yazma, "şu ne demek" tarzı sorular. Model bunları zaten biliyor;
+        düşünmek sadece süreyi ve maliyeti artırır.
+      </p>
+
+      <h2>Asıl tehlike: sessizce açık gelmesi</h2>
+      <p>
+        En can sıkıcı tarafı şu: düşünme çoğu zaman <b>varsayılan olarak açıktır</b> ve bunu
+        size kimse söylemez. Dahası, bir modelin yeni sürümü çıktığında varsayılan davranış
+        <b>sessizce değişebiliyor</b> — dün kapalı olan bir ayar, bugün açık gelebiliyor.
+      </p>
+      <p>
+        Kendi sistemimizde bunu bizzat yaşadık. Yeni sürümlere geçtiğimizde bazı modellerin
+        düşünmeyi kendiliğinden açtığını fark ettik ve ölçtük: aynı tip sohbetlerde <b>mesaj
+        başına token tüketimi %30 ile %149 arasında artmıştı.</b> Kimse bir ayar değiştirmemişti;
+        sadece modelin varsayılanı değişmişti.
+      </p>
+
+      <h2>Düşünme açık mı, nasıl anlarsınız?</h2>
+      <p>
+        Kullandığınız araç size token dökümü göstermiyorsa kesin olarak bilemezsiniz, ama güçlü
+        bir ipucu var: <b>cevabın uzunluğu ile tüketilen token arasındaki uçurum.</b> Üç
+        cümlelik bir cevap için binlerce token gidiyorsa, arkada düşünme yapılıyor demektir.
+      </p>
+      <p>
+        Bir diğer ipucu <b>bekleme süresi</b>: cevap yazılmaya başlamadan önceki sessizlik
+        uzuyorsa, model o sırada düşünüyor olabilir.
+      </p>
+
+      <h2>Bizim tercihimiz: kapalı</h2>
+      <p>
+        Panelimizde düşünmeyi <b>kapatılabildiği her modelde kapalı tutuyoruz</b> ve size
+        "düşünmeyi aç" diye bir düğme sunmuyoruz. Sebebi basit: bakiye sizin ve görmediğiniz bir
+        metin için ödeme yapmanızı istemiyoruz. Günlük işlerin neredeyse tamamında aradaki
+        kalite farkı, aradaki maliyet farkını haklı çıkarmıyor.
+      </p>
+      <p>
+        Bazı modellerde ise düşünme <b>teknik olarak kapatılamıyor</b> — sağlayıcı buna izin
+        vermiyor. O modellerde mümkün olan en düşük düşünme seviyesini kullanıyoruz ve tüketimi
+        olduğu gibi, eksiksiz gösteriyoruz. Bakiyenizden ne düştüğünü panelde mesaj mesaj
+        görebilirsiniz.
+      </p>
+
+      <h2>Tokeninizi korumak için pratik öneriler</h2>
+      <ul>
+        <li><b>Basit işe ağır model seçmeyin.</b> Çeviri ve özet için hızlı modeller fazlasıyla yeterli — hem ucuzlar hem düşünme yükü taşımazlar.</li>
+        <li><b>Ne istediğinizi net yazın.</b> Muğlak soru, modeli daha çok düşünmeye iter. <a href="/blog/iyi-prompt-yazma-rehberi">Prompt yazma rehberimiz</a> bu konuda işinizi görür.</li>
+        <li><b>Cevap uzunluğunu sınırlayın.</b> "Üç maddede özetle" demek hem cevabı hem düşünmeyi kısaltır.</li>
+        <li><b>Konu değişince yeni sohbet açın.</b> Uzayan sohbet her mesajda baştan okunur; bu da her seferinde ek maliyettir.</li>
+      </ul>
+
+      <div class="blog-note">
+        <p>
+          <b>Özetle:</b> Düşünme, zor işlerde işe yarayan ama günlük işlerde sessizce para yakan
+          bir özellik. Önemli olan açık mı kapalı mı olduğunu <b>bilmeniz</b> ve tercihin sizde
+          olması. Token mantığının tamamı için
+          <a href="/blog/token-nedir-nasil-tasarruf-edilir">token nedir, nasıl tasarruf edilir</a>
+          yazımıza da göz atın.
+        </p>
+      </div>
+
+      <div class="blog-cta">
+        <h3>Ne harcadığınızı görün</h3>
+        <p>Hangi modelde ne kadar token gittiğini mesaj mesaj gösteren panel. Düşünme kapalı, sürprizi yok.</p>
+        <a href="/chat" class="blog-cta-btn">Üyeliksiz İncele →</a>
+      </div>
+      <a href="/blog" class="blog-back">← Tüm yazılar</a>
+    </article>
+
+    <div class="blog-more">
+      <h3>Bunlar da ilgini çekebilir</h3>
+      <div class="blog-more-list">
+        <a href="/blog/token-nedir-nasil-tasarruf-edilir">Token Nedir, Nasıl Tasarruf Edilir?</a>
+        <a href="/blog/hangi-yapay-zekayi-secmeliyim">Hangi Yapay Zekayı Ne Zaman Kullanmalı? Sade Bir Seçim Rehberi</a>
+        <a href="/blog/yapay-zeka-abonelik-mi-token-mi">Yapay Zeka İçin Aylık Abonelik mi, Token Bakiyesi mi? Hangisi Daha Ucuz?</a>
+        <a href="/blog/claude-chatgpt-gemini-karsilastirma">Claude, ChatGPT ve Gemini Karşılaştırması: Hangisi Ne İçin En İyi?</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-in">
+
+      <nav class="lp-fcol">
+        <span class="lp-fcol-title">Keşfet</span>
+        <a href="/chat">Sohbete Başla</a>
+        <a href="/blog">Blog</a>
+        <a href="/sss">SSS</a>
+      </nav>
+
+      <div class="lp-fcenter">
+        <a href="/chat" class="wm-logo">
+          <img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon">
+          <span class="wm-logo-text">
+            <span class="wm-logo-name">CHAT<b>BOT</b></span>
+          </span>
+        </a>
+        <p class="lp-fslogan">Tek bakiye, tüm yapay zekalar.</p>
+      </div>
+
+      <nav class="lp-fcol right">
+        <span class="lp-fcol-title">Hesap</span>
+        <a href="/login">Giriş Yap</a>
+        <a href="/login?tab=register">Hesap Aç</a>
+        <a href="/kvkk">Gizlilik / KVKK</a>
+      </nav>
+
+    </div>
+
+    <div class="lp-fbottom">
+      <span class="lp-copy">© 2026 Chatbot</span>
+      <span class="lp-fbadge"><span class="lp-fdot"></span>Sistem çalışıyor</span>
+    </div>
+  </footer>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gizlilik Politikası & KVKK Aydınlatma Metni — Chatbot</title>
+  <meta name="description" content="Chatbot hangi verileri topluyor, kimlerle paylaşıyor, ne kadar saklıyor? KVKK aydınlatma metni ve gizlilik politikası.">
+  <link rel="canonical" href="https://tekchatbot.vercel.app/kvkk">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chatbot">
+  <meta property="og:url" content="https://tekchatbot.vercel.app/kvkk">
+  <meta property="og:title" content="Gizlilik Politikası & KVKK — Chatbot">
+  <meta property="og:description" content="Hangi verileri topluyoruz, kimlerle paylaşıyoruz, ne kadar saklıyoruz.">
+  <meta property="og:image" content="https://tekchatbot.vercel.app/og.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/kvkk.css">
+</head>
+<body class="kvkk-page">
+  <header class="kvkk-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <div class="kvkk-head-right">
+      <button class="kvkk-lang" onclick="setLang(window.i18n.lang==='tr'?'en':'tr')" title="Language / Dil">🌐 <span id="kvkkLangLabel">EN</span></button>
+      <a href="/chat" class="kvkk-back" data-i18n="kvkk.back">← Sohbete dön</a>
+    </div>
+  </header>
+
+  <main class="kvkk-main">
+    <h1 data-i18n="kvkk.title">Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
+    <p class="kvkk-updated" data-i18n-html="kvkk.updated">Son güncelleme: <strong>28 Haziran 2026</strong></p>
+
+    <section>
+      <h2 data-i18n="kvkk.s1h">1. Veri Sorumlusu</h2>
+      <div data-i18n-html="kvkk.s1"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="kvkk.s2h">2. Hangi Verileri Topluyoruz?</h2>
+      <div data-i18n-html="kvkk.s2"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="kvkk.s3h">3. Verileri Hangi Amaçla İşliyoruz?</h2>
+      <div data-i18n-html="kvkk.s3"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="kvkk.s4h">4. Verileri Kimlerle Paylaşıyoruz?</h2>
+      <div data-i18n-html="kvkk.s4"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="kvkk.s5h">5. Verilerinizi Ne Kadar Süre Saklıyoruz?</h2>
+      <div data-i18n-html="kvkk.s5"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="kvkk.s6h">6. Güvenlik Önlemlerimiz</h2>
+      <div data-i18n-html="kvkk.s6"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="kvkk.s7h">7. Çerezler (Cookies)</h2>
+      <div data-i18n-html="kvkk.s7"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="kvkk.s8h">8. Değişiklikler</h2>
+      <div data-i18n-html="kvkk.s8"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="kvkk.s9h">9. Sorumluluk Reddi</h2>
+      <div data-i18n-html="kvkk.s9"></div>
+    </section>
+
+    <p class="kvkk-footer">
+      <a href="/chat" data-i18n="kvkk.footer">← Uygulamaya dön</a>
+    </p>
+  </main>
+
+  <script>
+    // Keep the toggle label showing the OTHER language. Runs on DOMContentLoaded
+    // so the deferred i18n.js (window.setLang / window.i18n) is already loaded.
+    document.addEventListener('DOMContentLoaded', function () {
+      function sync() { var el = document.getElementById('kvkkLangLabel'); if (el && window.i18n) el.textContent = window.i18n.lang === 'tr' ? 'EN' : 'TR'; }
+      var orig = window.setLang;
+      window.setLang = function (l) { if (orig) orig(l); sync(); };
+      sync();
+    });
+  </script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

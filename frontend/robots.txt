@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Hesaba özel / uygulama sayfaları — arama sonuçlarında işi yok
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /balance
+Disallow: /redeem
+Disallow: /gallery
+Disallow: /login
+Disallow: /api/
+
+Sitemap: https://tekchatbot.vercel.app/sitemap.xml

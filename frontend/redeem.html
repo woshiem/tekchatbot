@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bakiye Yükle — Chatbot</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chatbot">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .bal-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+    /* ── Wallet hero ── */
+    .wallet { position: relative; overflow: hidden; border-radius: 22px; padding: 28px 30px; color: #fff;
+      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 45%, #4c1d95 100%);
+      box-shadow: 0 22px 50px -22px rgba(124,58,237,0.65); }
+    .wallet::after { content: ''; position: absolute; top: -60px; right: -50px; width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,0.20), transparent 70%); pointer-events: none; }
+    .wallet::before { content: ''; position: absolute; bottom: -80px; left: -40px; width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%); pointer-events: none; }
+    .wallet-top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }
+    .wallet-label { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+    .wallet-balance { font-size: 42px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; margin-top: 8px; }
+    .wallet-balance .unit { font-size: 16px; font-weight: 600; opacity: 0.8; margin-left: 8px; letter-spacing: 0; }
+    .wallet-chip { font-size: 26px; opacity: 0.95; }
+    .wallet-divider { height: 1px; background: rgba(255,255,255,0.20); margin: 24px 0 18px; position: relative; z-index: 1; }
+    .wallet-redeem { position: relative; z-index: 1; }
+    .wallet-redeem .rl { font-size: 13px; font-weight: 600; opacity: 0.95; margin-bottom: 9px; }
+    .wallet-row { display: flex; gap: 10px; }
+    .wallet-input { flex: 1; min-width: 0; background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 12px; color: #fff; padding: 14px 16px; font-size: 15px; font-family: 'Fira Code', Consolas, monospace;
+      letter-spacing: 1px; outline: none; transition: all 0.15s; }
+    .wallet-input::placeholder { color: rgba(255,255,255,0.6); letter-spacing: 0; font-family: inherit; }
+    .wallet-input:focus { border-color: #fff; background: rgba(255,255,255,0.20); }
+    .wallet-btn { background: #fff; color: #5b21b6; border: none; border-radius: 12px; padding: 14px 24px; font-size: 14px;
+      font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; transition: transform 0.12s, background 0.15s; }
+    .wallet-btn:hover { background: #f1ecff; }
+    .wallet-btn:active { transform: scale(0.97); }
+    .wallet-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    /* ── Steps strip ── */
+    .steps { display: flex; align-items: stretch; gap: 10px; }
+    .step { flex: 1; display: flex; align-items: center; gap: 11px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; }
+    .step-no { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: rgba(124,58,237,0.15); color: var(--accent);
+      font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .step-txt { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; }
+
+    /* ── Section ── */
+    .sec-title { font-size: 16px; font-weight: 700; margin-bottom: 13px; display: flex; align-items: baseline; gap: 9px; }
+    .sec-title .sub { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+
+    /* ── Package tiles ── */
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .pkg-tile { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px 16px 18px; text-align: center; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
+    .pkg-tile:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 14px 28px -18px rgba(124,58,237,0.55); }
+    .pkg-tile .amt { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); line-height: 1.05; }
+    .pkg-tile .unit { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+    .pkg-tile .tile-btn { margin-top: 16px; width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 11px; font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .pkg-tile .tile-btn:hover { background: var(--accent-hover); }
+    .pkg-tile.popular { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .pkg-tile.gift { border-color: rgba(34,197,94,0.45); }
+    .pkg-tile.gift .amt { color: #22c55e; }
+    .pkg-tile.gift .tile-btn { background: #22c55e; }
+    .pkg-tile.gift .tile-btn:hover { background: #16a34a; }
+    .tile-tag { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+      font-size: 10px; font-weight: 700; padding: 3px 11px; border-radius: 99px; color: #fff; background: var(--accent); letter-spacing: 0.02em; }
+    .tile-tag.gift { background: #22c55e; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .steps { flex-direction: column; }
+      .pkg-grid { grid-template-columns: 1fr; }
+      .wallet-balance { font-size: 34px; }
+    }
+    @media (max-width: 480px) {
+      .wallet { padding: 22px; }
+      .wallet-row { flex-direction: column; }
+      .wallet-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body class="dash-page">
+
+  <header class="dash-header">
+    <a href="/chat" class="wm-logo"><img src="/favicon.svg" alt="Chatbot" class="wm-logo-icon"><span class="wm-logo-text"><span class="wm-logo-name">CHAT<b>BOT</b></span></span></a>
+    <div class="dash-nav">
+      <a href="/sss" class="header-link" data-i18n="chat.faq">Yardım / SSS</a>
+      <a href="/chat" class="header-link" data-i18n="nav.backToChat">← Sohbete Dön</a>
+      <span class="nav-sep"></span>
+      <button class="btn-ghost" onclick="logout()" data-i18n="nav.logout">Çıkış Yap</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="dash-title-row"><h1 data-i18n="redeem.title">Bakiye Yükle</h1></div>
+
+    <div class="bal-wrap">
+
+      <!-- Cüzdan -->
+      <div class="wallet">
+        <div class="wallet-top">
+          <div>
+            <div class="wallet-label" data-i18n="redeem.balance">Mevcut bakiyeniz</div>
+            <div class="wallet-balance"><span id="curBalance">—</span><span class="unit" data-i18n="redeem.unit">token</span></div>
+          </div>
+          <div class="wallet-chip">💳</div>
+        </div>
+        <div class="wallet-divider"></div>
+        <div class="wallet-redeem">
+          <div class="rl" data-i18n="redeem.haveCode">Kupon kodun mu var?</div>
+          <div class="wallet-row">
+            <input id="codeInput" class="wallet-input" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Kodunuzu buraya yapıştırın" data-i18n-ph="redeem.ph">
+            <button class="wallet-btn" id="redeemBtn" onclick="redeem()" data-i18n="redeem.btn">Bakiyemi Yükle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Adımlar -->
+      <div class="steps">
+        <div class="step"><span class="step-no">1</span><span class="step-txt" data-i18n="redeem.step1">İlanımızdan sipariş ver</span></div>
+        <div class="step"><span class="step-no">2</span><span class="step-txt" data-i18n="redeem.step2">Kupon kodunu al</span></div>
+        <div class="step"><span class="step-no">3</span><span class="step-txt" data-i18n="redeem.step3">Koddan bakiyeni yükle</span></div>
+      </div>
+
+      <!-- Paketler -->
+      <div>
+        <div class="sec-title"><span data-i18n="redeem.packages">Bakiye Al</span> <span class="sub" data-i18n="redeem.packagesSub">Paketi seçip sipariş ver.</span></div>
+        <div class="pkg-grid">
+          <div class="pkg-tile popular">
+            <span class="tile-tag" data-i18n="redeem.popular">En çok tercih edilen</span>
+            <div class="amt">1.000.000</div>
+            <div class="unit" data-i18n="redeem.unit">token</div>
+            <button class="tile-btn" onclick="openOrder('1.000.000')" data-i18n="redeem.pkgLoad">Bakiye Yükle</button>
+          </div>
+          <div class="pkg-tile">
+            <div class="amt">100.000</div>
+            <div class="unit" data-i18n="redeem.unit">token</div>
+            <button class="tile-btn" onclick="openOrder('100.000')" data-i18n="redeem.pkgLoad">Bakiye Yükle</button>
+          </div>
+          <div class="pkg-tile gift">
+            <span class="tile-tag gift" data-i18n="redeem.giftBadge">🎁 Hediye</span>
+            <div class="amt">50.000</div>
+            <div class="unit" data-i18n="redeem.unit">token</div>
+            <button class="tile-btn" onclick="openFree()" data-i18n="redeem.freeBtn">Nasıl Alınır?</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Sipariş / hediye popup -->
+  <div class="access-overlay" id="orderModal" onclick="closeOrder()">
+    <div class="access-modal" onclick="event.stopPropagation()">
+      <div class="access-icon" id="orderIcon">📦</div>
+      <h3 id="orderTitle"></h3>
+      <p id="orderBody"></p>
+      <button class="access-btn" onclick="closeOrder()" data-i18n="ui.ok">Tamam</button>
+    </div>
+  </div>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/redeem.js"></script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
